@@ -1,3 +1,10 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Microservices","Databases"]
+description: "How API composition assembles query results across services."
+---
+
 # Query in Microservice
 
 In monolith, query could be simple and straightforward cause there is only one database and we could utilize database query to get all the information that we need.
@@ -16,7 +23,7 @@ There are 2 patterns to solve query in microservice architecture
 - Where to put the composer (The API Composer could be **Frontend Application**, **API Gateway** or **Backend For Frontend)**
 - efficient aggregation logic (no complex join, should be simple and straightforward)
 
-![image](./img/2024-04-02-21-12-12.png)
+<img loading="lazy" decoding="async" width="1920" height="1361" src="./img/2024-04-02-21-12-12.webp" alt="Consideration before using API Composition Pattern: — 1">
 
 ### **When**
 
@@ -37,7 +44,7 @@ There are 2 patterns to solve query in microservice architecture
 
 Enterprice may use different database for query and write. For example, they will use ElasticSearch for test search but use RMDBS for mutating data.
 
-![image](./img/2024-04-02-21-12-23.png)
+<img loading="lazy" decoding="async" width="1920" height="2149" src="./img/2024-04-02-21-12-23.webp" alt="CQRS (Command Query Responsibility Seperation) — 2">
 
 ### When
 
@@ -56,7 +63,7 @@ Enterprice may use different database for query and write. For example, they wil
 
 - choose a proper database for specific data view requirements
 
-![image](./img/2024-04-02-21-12-34.png)
+<img loading="lazy" decoding="async" width="1920" height="980" src="./img/2024-04-02-21-12-34.webp" alt="Design Query Service — 3">
 
 - idepotent updates and solve concurrent requests (same message delivered twice)
 - when updating view schema, need efficient way to rebuild view (**backilling**)
@@ -104,12 +111,12 @@ https://microservices.io/post/microservices/patterns/2020/10/16/idempotent-consu
     - **concurrency**: add p/o locks to entity
     - **duplicate events**: ideopotent update to entity
 
-![image](./img/2024-04-02-21-12-48.png)
+<img loading="lazy" decoding="async" width="1920" height="1629" src="./img/2024-04-02-21-12-48.webp" alt="Diagram for Fully-Event-Driven CQRS Pattern — 4">
 
 ## Diagram for Half-Event-Driven CQRS Pattern
 
-![image](./img/2024-04-02-21-12-58.png)
+<img loading="lazy" decoding="async" width="1920" height="1338" src="./img/2024-04-02-21-12-58.webp" alt="Diagram for Half-Event-Driven CQRS Pattern — 5">
 
 ## Diagram for Minimum-Event-Driven CQRS Pattern
 
-![image](./img/2024-04-02-21-13-09.png)
+<img loading="lazy" decoding="async" width="1920" height="1664" src="./img/2024-04-02-21-13-09.webp" alt="Diagram for Minimum-Event-Driven CQRS Pattern — 6">

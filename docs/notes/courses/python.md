@@ -1,3 +1,10 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Python","Courses"]
+description: "Course links, tutorials and reference material for learning Python."
+---
+
 # Python Course
 
 - [CMU 15112 Fundamentals of Programming and Computer Science (Python)](https://www.cs.cmu.edu/~112/index.html)

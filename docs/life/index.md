@@ -1,12 +1,6 @@
 ---
-# https://vitepress.dev/reference/frontmatter-config#frontmatter-config
-title: Life
-aside: false
-lastUpdated: false
-prev: false
-next: false
+layout: archive
+section: life
+title: 生活随记
+description: 生活随记
 ---
-
-# Life Records
-
-Record on 'Bugs' from life.

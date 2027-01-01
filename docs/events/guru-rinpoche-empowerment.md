@@ -1,6 +1,13 @@
+---
+date: '2024-10-21'
+lang: zh-CN
+tags: ["法会","活动"]
+description: "法会日程、现场用电与音响准备，以及活动后的复盘。"
+---
+
 # 莲师雷顿十万荟供暨灌顶大法会
 
-<p align="center"><img style="display: block; width: 100%; margin: 0 auto;" src="./img/2024-10-21-22-49-23.png" alt="no image found"></p>
+<p align="center"><img loading="lazy" decoding="async" width="1104" height="1558" style="display: block; width: 100%; margin: 0 auto;" src="./img/2024-10-21-22-49-23.webp" alt="莲师雷顿十万荟供暨灌顶大法会 · 1"></p>
 
 ## 日程安排
 

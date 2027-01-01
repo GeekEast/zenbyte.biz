@@ -1,3 +1,10 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Programming"]
+description: "Short definitions of code tracing, symbolic computation and top-down design."
+---
+
 # Jargons
 
 ### Code Trace (CT)
@@ -9,7 +16,7 @@ you may or may not need an ipad for this
 
 ---
 
-![image](./img/2024-04-02-21-20-33.png)
+<img loading="lazy" decoding="async" width="1920" height="1042" src="./img/2024-04-02-21-20-33.webp" alt="Code Trace (CT) — 1">
 
 ### Reason over Code
 

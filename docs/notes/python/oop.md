@@ -1,3 +1,10 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Python","Architecture"]
+description: "A guide to classes, instances and the object-oriented programming model."
+---
+
 # OOP
 ## Concepts
 

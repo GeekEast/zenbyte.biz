@@ -1,6 +1,13 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Python","Files"]
+description: "Notes on streams, storage and reading and writing files."
+---
+
 # File & I/O
 
-![image](./img/2024-04-02-20-50-48.png)
+<img loading="lazy" decoding="async" width="1920" height="1426" src="./img/2024-04-02-20-50-48.webp" alt="File &amp; I/O — 1">
 
 ---
 
@@ -8,7 +15,7 @@
 
 - `处理器`访问任何`寄存器`和 `Cache` 等封装以外的数据资源都可以当成 **I/O** 操作，包括`内存`，`磁盘`，`显卡`等外部设备或者`网络`。
 
-![image](./img/2024-04-02-20-51-06.png)
+<img loading="lazy" decoding="async" width="1920" height="1022" src="./img/2024-04-02-20-51-06.webp" alt="What is I/O? — 2">
 
 ### Why do you we non-volatile storage?
 
@@ -234,7 +241,7 @@ file.close()
 
 ### Summary
 
-![image](./img/2024-04-02-20-51-31.png)
+<img loading="lazy" decoding="async" width="1920" height="1022" src="./img/2024-04-02-20-51-31.webp" alt="Summary — 3">
 
 - Basic Syntax
 

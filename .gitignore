@@ -1,5 +1,10 @@
 # Dependencies
 /node_modules
+/.local/
+/private/
+/test-results/
+/playwright-report/
+.vitepress/.temp/
 
 # Production
 /build

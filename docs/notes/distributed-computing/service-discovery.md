@@ -1,3 +1,10 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Microservices","Containers"]
+description: "How containers find services when their network locations change."
+---
+
 # Service Discovery
 
 - Only used in containerized applications, where location of each service might change.

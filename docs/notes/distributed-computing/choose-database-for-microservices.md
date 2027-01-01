@@ -1,10 +1,17 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Microservices","Databases"]
+description: "Choose a database by matching the storage model to business requirements."
+---
+
 # Choose Database for Microservices
 
 - duplicate data is welcomed if one system accepts eventual consistency
 
 ## Choose Right Database based on business requiments
 
-![image](./img/2024-04-02-21-16-30.png)
+<img loading="lazy" decoding="async" width="1920" height="759" src="./img/2024-04-02-21-16-30.webp" alt="Choose Right Database based on business requiments — 1">
 
 ## Database-per-Service Pattern
 

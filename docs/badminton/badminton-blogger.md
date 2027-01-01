@@ -1,3 +1,10 @@
+---
+date: '2024-05-15'
+lang: zh-CN
+tags: ["资源","羽毛球"]
+description: "整理常看的羽毛球博主及其教学主页。"
+---
+
 # 珍藏级羽毛球博主
 
 <VPTeamMembers size="small" :members="members" />

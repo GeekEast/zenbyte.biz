@@ -1,4 +1,9 @@
 ---
+date: '2024-10-22'
+lang: zh-CN
+tags: ["诵读","日常功课"]
+description: "按页排列的楞严咒诵读图版。"
+order: 8
 aside: false
 ---
 
@@ -7,17 +12,17 @@ aside: false
 
 ---
 <!-- <div align="center"><img style="display: block; width: 100%; margin: 0 auto;" src="./img/2024-10-22-15-22-13.png" alt="no image found"></div> -->
-<div align="center"><img style="display: block; width: 100%; margin: 0 auto;" src="./img/2024-10-22-15-22-21.png" alt="no image found"></div>
-<div align="center"><img style="display: block; width: 100%; margin: 0 auto;" src="./img/2024-10-22-15-22-31.png" alt="no image found"></div>
-<div align="center"><img style="display: block; width: 100%; margin: 0 auto;" src="./img/2024-10-22-15-22-39.png" alt="no image found"></div>
-<div align="center"><img style="display: block; width: 100%; margin: 0 auto;" src="./img/2024-10-22-15-22-49.png" alt="no image found"></div>
-<div align="center"><img style="display: block; width: 100%; margin: 0 auto;" src="./img/2024-10-22-15-22-58.png" alt="no image found"></div>
-<div align="center"><img style="display: block; width: 100%; margin: 0 auto;" src="./img/2024-10-22-15-23-09.png" alt="no image found"></div>
-<div align="center"><img style="display: block; width: 100%; margin: 0 auto;" src="./img/2024-10-22-15-23-17.png" alt="no image found"></div>
-<div align="center"><img style="display: block; width: 100%; margin: 0 auto;" src="./img/2024-10-22-15-23-25.png" alt="no image found"></div>
-<div align="center"><img style="display: block; width: 100%; margin: 0 auto;" src="./img/2024-10-22-15-23-34.png" alt="no image found"></div>
-<div align="center"><img style="display: block; width: 100%; margin: 0 auto;" src="./img/2024-10-22-15-23-44.png" alt="no image found"></div>
-<div align="center"><img style="display: block; width: 100%; margin: 0 auto;" src="./img/2024-10-22-15-23-53.png" alt="no image found"></div>
+<div align="center"><img loading="lazy" decoding="async" width="1080" height="2835" style="display: block; width: 100%; margin: 0 auto;" src="./img/2024-10-22-15-22-21.webp" alt="📿 楞严咒 · 1"></div>
+<div align="center"><img loading="lazy" decoding="async" width="1080" height="2334" style="display: block; width: 100%; margin: 0 auto;" src="./img/2024-10-22-15-22-31.webp" alt="📿 楞严咒 · 2"></div>
+<div align="center"><img loading="lazy" decoding="async" width="1080" height="2794" style="display: block; width: 100%; margin: 0 auto;" src="./img/2024-10-22-15-22-39.webp" alt="📿 楞严咒 · 3"></div>
+<div align="center"><img loading="lazy" decoding="async" width="1080" height="2795" style="display: block; width: 100%; margin: 0 auto;" src="./img/2024-10-22-15-22-49.webp" alt="📿 楞严咒 · 4"></div>
+<div align="center"><img loading="lazy" decoding="async" width="1080" height="2795" style="display: block; width: 100%; margin: 0 auto;" src="./img/2024-10-22-15-22-58.webp" alt="📿 楞严咒 · 5"></div>
+<div align="center"><img loading="lazy" decoding="async" width="1080" height="2797" style="display: block; width: 100%; margin: 0 auto;" src="./img/2024-10-22-15-23-09.webp" alt="📿 楞严咒 · 6"></div>
+<div align="center"><img loading="lazy" decoding="async" width="1080" height="2795" style="display: block; width: 100%; margin: 0 auto;" src="./img/2024-10-22-15-23-17.webp" alt="📿 楞严咒 · 7"></div>
+<div align="center"><img loading="lazy" decoding="async" width="1080" height="2792" style="display: block; width: 100%; margin: 0 auto;" src="./img/2024-10-22-15-23-25.webp" alt="📿 楞严咒 · 8"></div>
+<div align="center"><img loading="lazy" decoding="async" width="1080" height="2794" style="display: block; width: 100%; margin: 0 auto;" src="./img/2024-10-22-15-23-34.webp" alt="📿 楞严咒 · 9"></div>
+<div align="center"><img loading="lazy" decoding="async" width="1080" height="2703" style="display: block; width: 100%; margin: 0 auto;" src="./img/2024-10-22-15-23-44.webp" alt="📿 楞严咒 · 10"></div>
+<div align="center"><img loading="lazy" decoding="async" width="1080" height="1095" style="display: block; width: 100%; margin: 0 auto;" src="./img/2024-10-22-15-23-53.webp" alt="📿 楞严咒 · 11"></div>
 
 <style>
 .vp-doc p {

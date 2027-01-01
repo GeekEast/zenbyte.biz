@@ -1,3 +1,10 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Python","Syntax"]
+description: "Distinguish code that yields a value from instructions that perform an action."
+---
+
 # Expression vs Statement
 
 - express: evaluate to a value

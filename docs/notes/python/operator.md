@@ -1,3 +1,10 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Python","Syntax"]
+description: "Examples of operators, evaluation order and associativity."
+---
+
 # Operator
 
 - Arithmetic

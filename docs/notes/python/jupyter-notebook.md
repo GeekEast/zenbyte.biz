@@ -1,3 +1,10 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Python","Tools"]
+description: "Set up Jupyter on macOS and manage the active environment."
+---
+
 # Jupyter Notebook
 
 ## Install on Mac

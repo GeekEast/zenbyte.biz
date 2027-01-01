@@ -1,3 +1,10 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Containers","Architecture"]
+description: "Notes on virtual machines, containers, Docker and Kubernetes."
+---
+
 # Container
 
 - A virtualize B means a create a mapping layer above
@@ -11,7 +18,7 @@
 | Isolation    | relatively low, share the same kernel of operating system | very high, kernel is totally separated. |
 | Space        | less                                                      | consume a lot of storage                |
 
-![image](./img/2024-04-02-21-18-01.png)
+<img loading="lazy" decoding="async" width="1920" height="924" src="./img/2024-04-02-21-18-01.webp" alt="Container — 1">
 
 ## Docker vs Kubernetes
 

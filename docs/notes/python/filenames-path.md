@@ -1,3 +1,10 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Python","Files"]
+description: "Work with absolute paths, relative paths and common file operations."
+---
+
 # Filenames & Path
 
 ### Type of path

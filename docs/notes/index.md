@@ -1,18 +1,10 @@
 ---
-# https://vitepress.dev/reference/frontmatter-config#frontmatter-config
-title: Welcome
-description: VitePress
-aside: false
-lastUpdated: false
-prev: false
-next: false
+layout: archive
+section: notes
+title: 技术笔记
+description: Notes on Python, networks, distributed computing and software development.
+intro: true
 ---
-
-# Welcome to My Technical Notes Blog!
-
-Hi there! 👋 I'm so glad you've found your way to my little corner of the internet. 
-
-<!-- <VPTeamMembers size="small" :members="members" /> -->
 
 ## About This Blog
 
@@ -35,21 +27,3 @@ I believe that learning is a collaborative process, and I'd love to hear from yo
 Once again, welcome to my blog. I'm excited to share my knowledge with you and learn from your experiences as well. Let's embark on this technical journey together!
 
 Happy exploring! 🌟
-
-
-<script setup>
-import { VPTeamMembers } from 'vitepress/theme'
-
-const members = [
-  {
-    avatar: 'https://media.licdn.com/dms/image/v2/C5603AQFHmjJEG1umzw/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1652696542963?e=1735171200&v=beta&t=j7gxsZZOA9yoSKRZWbh5IeRovnueFOtIfB1bvvbCg7U',
-    name: 'James Tan',
-    title: 'Creator',
-    links: [
-      { icon: 'github', link: 'https://github.com/GeekEast' },
-      { icon: 'linkedin', link: 'https://www.linkedin.com/in/geekeast/' }
-    ]
-  }
-]
-</script>
-

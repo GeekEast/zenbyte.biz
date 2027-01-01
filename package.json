@@ -1,5 +1,11 @@
 {
   "name": "zenbyte.biz",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=24 <25"
+  },
   "version": "1.0.0",
   "author": "xiang.tan.p2109@gmail.com",
   "license": "MIT",
@@ -7,20 +13,31 @@
   "scripts": {
     "dev": "vitepress dev",
     "build": "vitepress build",
-    "preview": "vitepress preview",
-    "prepare": "husky || true"
+    "preview": "sirv .vitepress/dist --host 127.0.0.1 --port 4173",
+    "prepare": "husky",
+    "typecheck": "vue-tsc --noEmit",
+    "check:site": "node --test tests/site.test.mjs",
+    "test": "pnpm typecheck && pnpm build && pnpm check:site",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
-    "@commitlint/cli": "^19.2.1",
-    "@commitlint/config-conventional": "19.1.0",
-    "@types/glob": "^8.1.0",
-    "@types/node": "^20.12.2",
-    "glob": "^10.3.12",
-    "husky": "^9.0.11",
-    "vite": "^5.2.7",
-    "vitepress": "^1.0.1",
-    "vitepress-plugin-comment-with-giscus": "^1.1.12",
-    "vitepress-plugin-google-analytics": "^1.0.2",
-    "vue": "^3.4.21"
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@fontsource-variable/manrope": "6.0.1",
+    "@fontsource-variable/newsreader": "6.0.3",
+    "@fontsource-variable/noto-serif-sc": "6.0.2",
+    "@fontsource/ma-shan-zheng": "6.0.1",
+    "@giscus/vue": "^3.1.1",
+    "@lucide/vue": "1.98.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.0.0",
+    "@vueuse/core": "^12.8.2",
+    "cheerio": "^1.2.0",
+    "husky": "^9.1.7",
+    "sirv-cli": "3.0.1",
+    "typescript": "~5.9.3",
+    "vitepress": "1.6.4",
+    "vue": "3.5.48",
+    "vue-tsc": "^3.4.5"
   }
 }

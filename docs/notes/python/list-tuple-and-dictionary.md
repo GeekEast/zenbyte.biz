@@ -1,4 +1,9 @@
-
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Python","Types"]
+description: "Create, read and update Python collections with worked examples."
+---
 
 # List, Tuple and Dictionary
 

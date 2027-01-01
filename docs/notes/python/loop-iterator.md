@@ -1,3 +1,10 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Python","Syntax"]
+description: "Trace loops and see how break and continue change iteration."
+---
+
 # Loop & Iterator
 ## Loop
 

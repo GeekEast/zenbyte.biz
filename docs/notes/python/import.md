@@ -1,3 +1,10 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Python","Syntax"]
+description: "Ways to import modules, use aliases and access names."
+---
+
 # Import
 - module
 

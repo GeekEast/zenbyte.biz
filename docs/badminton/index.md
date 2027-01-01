@@ -1,16 +1,14 @@
 ---
-# https://vitepress.dev/reference/frontmatter-config#frontmatter-config
-title: Welcome
-description: VitePress
-aside: false
-lastUpdated: false
-prev: false
-next: false
+layout: archive
+section: badminton
+title: 羽毛球
+description: Technique, match analysis and training notes.
+intro: true
 ---
 
-# Badminton Section
-
 Welcome to the Badminton Section! This is a paradise for badminton enthusiasts, where both beginners and experts can find valuable content.
+
+
 
 ## Section Contents
 
@@ -23,5 +21,3 @@ Welcome to the Badminton Section! This is a paradise for badminton enthusiasts, 
 Whether you're here for fitness, entertainment, or competition, there's content suitable for you. Let's sweat and enjoy happiness together in the world of badminton!
 
 Start exploring now!
-
-
