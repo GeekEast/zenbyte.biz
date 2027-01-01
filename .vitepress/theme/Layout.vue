@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { provideInterface } from './interface'
 import { useData } from 'vitepress'
 import { computed, onMounted, watchPostEffect } from 'vue'
 import SiteHeader from './SiteHeader.vue'
@@ -9,12 +10,23 @@ import { byURL, provideLibrary } from './library'
 import { ArrowUp, Moon, Sun } from '@lucide/vue'
 
 provideLibrary()
-const { page, frontmatter, isDark } = useData()
+const { ui, switchLanguage } = provideInterface()
+const { page, frontmatter, isDark, title } = useData()
 const mode = computed(() => frontmatter.value.layout)
 const current = computed(() => byURL.get('/' + page.value.relativePath.replace(/\.md$/, '')))
 
 onMounted(() => {
-  watchPostEffect(() => { document.documentElement.lang = frontmatter.value.lang || 'zh-CN' })
+  watchPostEffect(() => {
+    document.documentElement.lang = current.value?.lang || ui.value.lang
+    const labels = ui.value
+    const section = frontmatter.value.section as keyof typeof labels.sections
+    const heading = page.value.isNotFound ? labels.missing
+      : mode.value === 'home' ? labels.name
+      : mode.value === 'archive' ? labels.sections[section] || labels.allNotes
+      : mode.value === 'saved' ? labels.saved
+      : mode.value === 'about' ? labels.aboutTitle : ''
+    document.title = heading ? heading + ' | ZenByte' : title.value
+  })
 
   if (import.meta.env.PROD && location.hostname === 'zenbyte.biz') {
     const analytics = document.createElement('script')
@@ -30,21 +42,21 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="garden" lang="zh-CN" id="top">
-    <a class="skip" href="#main">跳到正文</a>
-    <SiteHeader />
+  <div class="garden" :lang="ui.lang" id="top">
+    <a class="skip" href="#main">{{ ui.skip }}</a>
+    <SiteHeader @switch-language="switchLanguage" />
     <main id="main" :key="page.relativePath" tabindex="-1">
       <div v-if="page.isNotFound" class="outer archive">
-        <div class="listhead"><h1>找不到这篇笔记</h1></div>
-        <a class="inkbutton" href="/docs/">翻阅全部笔记</a>
+        <div class="listhead"><h1>{{ ui.missing }}</h1></div>
+        <a class="inkbutton" href="/docs/">{{ ui.browseAll }}</a>
       </div>
       <Home v-else-if="mode === 'home'" />
       <Catalog v-else-if="mode === 'archive' || mode === 'saved'"
         :section="frontmatter.section" :saved-only="mode === 'saved'" />
       <Reader v-else-if="current" :note="current" />
       <div v-else class="outer archive">
-        <div class="listhead"><h1>{{ page.title }}</h1></div>
-        <Content class="vp-doc prose about" />
+        <div class="listhead"><h1>{{ mode === 'about' ? ui.aboutTitle : page.title }}</h1></div>
+        <Content class="vp-doc prose about" :lang="frontmatter.lang || 'zh-CN'" />
       </div>
     </main>
     <footer class="outer end">
@@ -53,9 +65,9 @@ onMounted(() => {
       <a href="https://github.com/GeekEast">GitHub</a>
       <a href="https://www.linkedin.com/in/geekeast/">LinkedIn</a>
       <button class="inline" @click="isDark = !isDark">
-        <Sun v-if="isDark" /><Moon v-else />{{ isDark ? '浅色' : '深色' }}
+        <Sun v-if="isDark" /><Moon v-else />{{ isDark ? ui.light : ui.dark }}
       </button>
-      <a href="#top" class="iconbtn" aria-label="回到顶部"><ArrowUp /></a>
+      <a href="#top" class="iconbtn" :aria-label="ui.top"><ArrowUp /></a>
     </footer>
   </div>
 </template>

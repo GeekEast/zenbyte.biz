@@ -1,13 +1,15 @@
 <script setup lang="ts">
+import { useUI } from './interface'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { Search, Tags, Bookmark, X } from '@lucide/vue'
 import { useData, useRouter } from 'vitepress'
-import { sections, sectionURL, topics, stageIds, stages, sectionOrder, type Section, type Article } from '../sections'
+import { sectionURL, stageIds, sectionOrder, type Section, type Article } from '../sections'
 import { articles, findArticles, publishedSections, publishedTopics, useLibrary, lastUpdate } from './library'
 import NoteList from './NoteList.vue'
 import StageMark from './StageMark.vue'
 import Comments from './Comments.vue'
 
+const ui = useUI()
 const props = defineProps<{ section?: Section; savedOnly?: boolean }>()
 const { frontmatter } = useData()
 const { saved } = useLibrary()
@@ -87,87 +89,87 @@ function search() {
 <template>
   <div class="archive outer">
     <div class="listhead">
-      <h1>{{ frontmatter.title }}</h1>
+      <h1>{{ savedOnly ? ui.saved : section ? ui.sections[section] : ui.allNotes }}</h1>
       <button v-if="!savedOnly" class="searchbtn inline" @click="search">
-        <Search />搜索笔记<kbd>Ctrl K</kbd>
+        <Search />{{ ui.search }}<kbd>Ctrl K</kbd>
       </button>
     </div>
-    <p v-if="savedOnly" class="lead">收藏和阅读进度保存在当前浏览器中。打开未读完的笔记，选择「继续阅读」即可回到上次的位置。</p>
+    <p v-if="savedOnly" class="lead">{{ ui.savedHelp }}</p>
     <details v-if="frontmatter.intro" class="intro">
-      <summary>栏目介绍</summary>
-      <Content class="vp-doc prose" />
+      <summary>{{ ui.introduction }}</summary>
+      <Content class="vp-doc prose" :lang="frontmatter.lang || 'zh-CN'" />
     </details>
-    <nav v-if="!savedOnly || multipleSections" class="categories" aria-label="按栏目浏览">
+    <nav v-if="!savedOnly || multipleSections" class="categories" :aria-label="ui.bySection">
       <a :href="savedOnly ? '/saved' : '/docs/'" :aria-current="!category ? 'page' : undefined">
-        全部笔记 <small v-if="multipleSections">{{ source.length }}</small>
+        {{ ui.allNotes }} <small v-if="multipleSections">{{ source.length }}</small>
       </a>
       <a v-for="id in publishedSections" :key="id" :aria-current="category === id ? 'page' : undefined"
           :href="savedOnly ? '/saved?section=' + id : sectionURL(id)">
-        {{ !multipleSections && id === 'mantra' ? '功课次第' : sections[id] }} <small v-if="multipleSections">{{ count(id) }}</small>
+        {{ !multipleSections && id === 'mantra' ? ui.sequence : ui.sections[id] }} <small v-if="multipleSections">{{ count(id) }}</small>
       </a>
     </nav>
     <div class="listgrid">
       <section class="catalog">
         <div class="listcontrols">
-          <span role="status">{{ visible.length }} 篇笔记</span>
-          <button v-if="active" class="clear inline" @click="clear"><X />清除筛选</button>
+          <span role="status">{{ ui.count(visible.length) }}</span>
+          <button v-if="active" class="clear inline" @click="clear"><X />{{ ui.clear }}</button>
           <label>
             <Tags />
-            <select v-model="tag" aria-label="标签" @change="updateFilters()">
-              <option value="">全部标签</option>
+            <select v-model="tag" :aria-label="ui.tags" @change="updateFilters()">
+              <option value="">{{ ui.allTags }}</option>
               <option v-if="tag && !tags.includes(tag)">{{ tag }}</option>
               <option v-for="t in tags" :key="t">{{ t }}</option>
             </select>
           </label>
-          <select v-model="sort" aria-label="排序" @change="updateFilters()">
-            <option value="">{{ category === 'mantra' ? '功课顺序' : savedOnly ? '最近收藏' : '日期从新到旧' }}</option>
-            <option v-if="category === 'mantra' || savedOnly" value="new">日期从新到旧</option>
-            <option value="old">日期从旧到新</option>
-            <option value="updated">最近更新</option>
-            <option value="title">按标题排序</option>
+          <select v-model="sort" :aria-label="ui.sort" @change="updateFilters()">
+            <option value="">{{ category === 'mantra' ? ui.practiceOrder : savedOnly ? ui.recentlySaved : ui.newest }}</option>
+            <option v-if="category === 'mantra' || savedOnly" value="new">{{ ui.newest }}</option>
+            <option value="old">{{ ui.oldest }}</option>
+            <option value="updated">{{ ui.latest }}</option>
+            <option value="title">{{ ui.byTitle }}</option>
           </select>
         </div>
         <div class="gardenfilters">
-          <select v-if="availableTopics.length > 1 || topic" v-model="topic" aria-label="笔记主题" @change="updateFilters(true)">
-            <option value="">全部主题</option>
-            <option v-for="id in availableTopics" :key="id" :value="id">{{ topics[id] }}</option>
+          <select v-if="availableTopics.length > 1 || topic" v-model="topic" :aria-label="ui.topic" @change="updateFilters(true)">
+            <option value="">{{ ui.allTopics }}</option>
+            <option v-for="id in availableTopics" :key="id" :value="id">{{ ui.topics[id] }}</option>
           </select>
-          <select v-model="stage" aria-label="成长阶段" @change="updateFilters(true)">
-            <option value="">全部阶段</option>
-            <option v-for="id in stageIds" :key="id" :value="id">{{ stages[id].title }}</option>
+          <select v-model="stage" :aria-label="ui.stage" @change="updateFilters(true)">
+            <option value="">{{ ui.allStages }}</option>
+            <option v-for="id in stageIds" :key="id" :value="id">{{ ui.stages[id].title }}</option>
           </select>
-          <select v-if="!section && multipleSections" v-model="category" aria-label="栏目" @change="topic = ''; updateFilters(true)">
-            <option value="">全部栏目</option>
-            <option v-for="id in publishedSections" :key="id" :value="id">{{ sections[id] }}</option>
+          <select v-if="!section && multipleSections" v-model="category" :aria-label="ui.section" @change="topic = ''; updateFilters(true)">
+            <option value="">{{ ui.allSections }}</option>
+            <option v-for="id in publishedSections" :key="id" :value="id">{{ ui.sections[id] }}</option>
           </select>
         </div>
         <NoteList v-if="visible.length" :notes="visible" show-stage :show-updates="sort === 'updated'" />
         <div v-else-if="savedOnly && !source.length" class="empty">
-          <Bookmark /><p>还没有收藏。点击笔记旁的书签，就能把它留在这里。</p>
-          <a href="/docs/">翻阅全部笔记</a>
+          <Bookmark /><p>{{ ui.noSaved }}</p>
+          <a href="/docs/">{{ ui.browseAll }}</a>
         </div>
         <div v-else class="empty">
-          <p>{{ stage === 'evergreen' ? '这里暂时没有标为「成熟」的笔记。' : '没有符合这些条件的笔记。' }}</p>
-          <button v-if="active" @click="clear">清除筛选</button>
-          <a v-else href="/docs/">翻阅全部笔记</a>
+          <p>{{ stage === 'evergreen' ? ui.noEvergreen : ui.noMatches }}</p>
+          <button v-if="active" @click="clear">{{ ui.clear }}</button>
+          <a v-else href="/docs/">{{ ui.browseAll }}</a>
         </div>
         <div v-if="!savedOnly" class="catalog-comments"><Comments /></div>
       </section>
       <aside class="indices">
         <template v-if="availableTopics.length > 1 || topic">
-          <h2>笔记主题</h2>
+          <h2>{{ ui.topic }}</h2>
           <div class="chips">
             <button v-for="id in availableTopics" :key="id" :aria-pressed="topic === id"
-              @click="topic = topic === id ? '' : id; updateFilters(true)">{{ topics[id] }}</button>
+              @click="topic = topic === id ? '' : id; updateFilters(true)">{{ ui.topics[id] }}</button>
           </div>
         </template>
-        <h2>成长阶段</h2>
+        <h2>{{ ui.stage }}</h2>
         <button v-for="id in stageIds" :key="id" class="stage-filter" :aria-pressed="stage === id"
           @click="stage = stage === id ? '' : id; updateFilters(true)">
-          <StageMark :stage="id" /><span>{{ stages[id].description }}</span>
+          <StageMark :stage="id" /><span>{{ ui.stages[id].description }}</span>
         </button>
         <template v-if="tags.length">
-          <h2>按标签浏览</h2>
+          <h2>{{ ui.byTag }}</h2>
           <div class="chips">
             <button v-for="t in tags.slice(0, 16)" :key="t" :aria-pressed="tag === t"
               @click="tag = tag === t ? '' : t; updateFilters()">{{ t }}</button>

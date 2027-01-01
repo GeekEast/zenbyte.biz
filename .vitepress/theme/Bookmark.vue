@@ -1,12 +1,15 @@
 <script setup lang="ts">
+import { useUI } from './interface'
 import { Bookmark } from '@lucide/vue'
 import { computed } from 'vue'
 import type { Article } from '../sections'
 import { useLibrary } from './library'
+
+const ui = useUI()
 const props = defineProps<{ note: Article }>()
 const { saved, toggle } = useLibrary()
 const kept = computed(() => saved.value.includes(props.note.url))
-const label = computed(() => kept.value ? '取消收藏' : '收藏')
+const label = computed(() => kept.value ? ui.value.remove : ui.value.save)
 </script>
 
 <template>
