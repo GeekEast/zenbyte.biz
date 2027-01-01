@@ -1,21 +1,15 @@
 export const sections = {
-  notes: '技术笔记',
   mantra: '日常念诵',
-  events: '活动见闻',
-  badminton: '羽毛球',
-  life: '生活随记',
-  bugs: '问题记录',
+  events: '法会记录',
 } as const
 export type Section = keyof typeof sections
 export const sectionIds = Object.keys(sections) as Section[]
 
 export const topics = {
-  thoughts: '思考',
-  engineering: '工程',
-  experiments: '实验',
-  practice: '修行',
-  sports: '运动',
-  journal: '见闻',
+  daily: '日常功课',
+  recitation: '经咒诵读',
+  special: '专修',
+  gatherings: '法会见闻',
 } as const
 export type Topic = keyof typeof topics
 export const topicIds = Object.keys(topics) as Topic[]
@@ -27,11 +21,6 @@ export const stages = {
 } as const
 export type Stage = keyof typeof stages
 export const stageIds = Object.keys(stages) as Stage[]
-
-export const sectionTopic: Record<Section, Topic> = {
-  notes: 'engineering', bugs: 'engineering', mantra: 'practice',
-  badminton: 'sports', life: 'journal', events: 'journal',
-}
 
 export interface Article {
   title: string

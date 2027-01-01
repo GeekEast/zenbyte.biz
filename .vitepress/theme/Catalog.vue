@@ -18,6 +18,8 @@ const stage = ref('')
 const tag = ref('')
 const sort = ref('')
 const count = (id?: Section) => source.value.filter(a => !id || id === a.section).length
+const availableTopics = computed(() => topicIds.filter(id => id === topic.value ||
+  source.value.some(a => a.topic === id && (!category.value || a.section === category.value))))
 const group = computed(() => source.value.filter(a => (!category.value || a.section === category.value)
   && (!topic.value || a.topic === topic.value) && (!stage.value || a.stage === stage.value)))
 const tags = computed(() => {
@@ -92,7 +94,7 @@ function search() {
     <p v-if="savedOnly" class="lead">收藏和阅读进度保存在当前浏览器中。打开未读完的笔记，选择「继续阅读」即可回到上次的位置。</p>
     <details v-if="frontmatter.intro" class="intro">
       <summary>栏目介绍</summary>
-      <Content class="vp-doc prose" :lang="section === 'mantra' ? 'zh-CN' : 'en-US'" />
+      <Content class="vp-doc prose" />
     </details>
     <nav class="categories" aria-label="按栏目浏览">
       <a :href="savedOnly ? '/saved' : '/docs/'" :aria-current="!category ? 'page' : undefined">
@@ -125,15 +127,15 @@ function search() {
           </select>
         </div>
         <div class="gardenfilters">
-          <select v-model="topic" aria-label="花园主题" @change="updateFilters(true)">
+          <select v-if="availableTopics.length > 1 || topic" v-model="topic" aria-label="修行主题" @change="updateFilters(true)">
             <option value="">全部主题</option>
-            <option v-for="id in topicIds" :key="id" :value="id">{{ topics[id] }}</option>
+            <option v-for="id in availableTopics" :key="id" :value="id">{{ topics[id] }}</option>
           </select>
           <select v-model="stage" aria-label="成长阶段" @change="updateFilters(true)">
             <option value="">全部阶段</option>
             <option v-for="id in stageIds" :key="id" :value="id">{{ stages[id].title }}</option>
           </select>
-          <select v-if="!section" v-model="category" aria-label="栏目" @change="updateFilters(true)">
+          <select v-if="!section" v-model="category" aria-label="栏目" @change="topic = ''; updateFilters(true)">
             <option value="">全部栏目</option>
             <option v-for="id in sectionIds" :key="id" :value="id">{{ sections[id] }}</option>
           </select>
@@ -151,11 +153,13 @@ function search() {
         <div v-if="!savedOnly" class="catalog-comments"><Comments /></div>
       </section>
       <aside class="indices">
-        <h2>花园主题</h2>
-        <div class="chips">
-          <button v-for="id in topicIds" :key="id" :aria-pressed="topic === id"
-            @click="topic = topic === id ? '' : id; updateFilters(true)">{{ topics[id] }}</button>
-        </div>
+        <template v-if="availableTopics.length > 1 || topic">
+          <h2>修行主题</h2>
+          <div class="chips">
+            <button v-for="id in availableTopics" :key="id" :aria-pressed="topic === id"
+              @click="topic = topic === id ? '' : id; updateFilters(true)">{{ topics[id] }}</button>
+          </div>
+        </template>
         <h2>成长阶段</h2>
         <button v-for="id in stageIds" :key="id" class="stage-filter" :aria-pressed="stage === id"
           @click="stage = stage === id ? '' : id; updateFilters(true)">

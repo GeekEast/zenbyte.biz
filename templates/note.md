@@ -1,31 +1,27 @@
 ---
 date: 'YYYY-MM-DD'
 lang: zh-CN
-description: '用一句话写下这篇笔记解决的问题。'
-tags: ['主题词']
+description: '用一句话概括这次记录。'
+tags: ['日常功课']
 stage: seed
-# topic: experiments
+# topic: daily
 # related:
-#   - /docs/notes/python/benchmark
+#   - /docs/mantra/2.2-xin-jing-hui-zhe
 # updates:
 #   - date: 'YYYY-MM-DD'
-#     note: '补充了什么，为什么改变原先的判断？'
+#     note: '这次补充了什么？'
 ---
 
-# 写下这次遇到的具体问题
+# 手记标题
 
-## 当时的情境
+## 记录
 
-有哪些限制？我想弄明白什么？
+这次做了什么？有哪些细节值得留下？
 
-## 试过什么
+## 体会与疑问
 
-我考虑过哪些方案？最初的猜测是什么？哪一步改变了我的看法？
+有哪些新的体会？还有哪些疑问？
 
-## 结果与下一步
+## 出处与关联
 
-实际发生了什么？哪些结论还需要验证？下次遇到时会怎么做？
-
-## 资料与关联
-
-保留原始资料链接、观察记录和相关笔记。
+列出经文、仪轨或资料的出处，附上相关笔记。

@@ -4,7 +4,7 @@ import { getSearchConfig } from './searchConfig.mts'
 export default defineConfig({
   lang: 'zh-CN',
   title: 'ZenByte',
-  description: '内在空间，记录技术、修行与日常的数字花园。',
+  description: '内在空间，收录日常念诵、经咒、专修与法会记录。',
   cleanUrls: true,
   metaChunk: true,
   srcExclude: ['**/README.md', '.local/**', 'private/**', 'templates/**', 'tests/**', 'playwright-report/**', 'test-results/**'],

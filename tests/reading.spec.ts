@@ -17,23 +17,26 @@ test('filter the archive, reload, and open a tagged note', async ({ page }) => {
   await page.goto('/docs/')
   const rows = page.locator('.catalog li')
   await expect(rows).toHaveCount(countArticles('docs'))
-  await page.locator('.categories a[href="/docs/notes/"]').click()
-  await expect(rows).toHaveCount(countArticles('docs/notes'))
-  await page.getByRole('combobox', { name: '标签' }).selectOption('Python')
+  await page.locator('.categories a[href="/docs/mantra/"]').click()
+  await expect(rows).toHaveCount(countArticles('docs/mantra'))
+  await page.getByRole('combobox', { name: '标签' }).selectOption('诵读')
   await page.reload()
-  await expect(page.getByRole('combobox', { name: '标签' })).toHaveValue('Python')
-  await page.locator('.catalog a.title[href$="/python/string"]').click()
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('String')
-  await page.getByRole('link', { name: '#Syntax' }).click()
-  await expect(page.getByRole('combobox', { name: '标签' })).toHaveValue('Syntax')
+  await expect(page.getByRole('combobox', { name: '标签' })).toHaveValue('诵读')
+  await page.locator('.catalog a.title[href$="/2.2-xin-jing-hui-zhe"]').click()
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('心经')
+  await page.getByRole('link', { name: '#日常功课' }).click()
+  await expect(page.getByRole('combobox', { name: '标签' })).toHaveValue('日常功课')
 })
 
 test('search in English and Chinese without third-party calls', async ({ page }) => {
   await page.goto('/')
   await page.locator('.DocSearch-Button').click()
   const input = page.locator('#localsearch-input')
+  await input.fill('Retrospective')
+  await expect(page.locator('.result').first()).toContainText('莲师')
   await input.fill('Jupyter')
-  await expect(page.locator('.result').first()).toContainText('Jupyter')
+  await expect(page.getByText('没有找到相关笔记', { exact: false })).toBeVisible()
+  await expect(page.locator('.result')).toHaveCount(0)
   await input.fill('功课')
   await page.locator('.result[href*="/docs/mantra/0-counter"]').first().click()
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN')
@@ -88,12 +91,12 @@ test('counter persists, respects bounds and leaves the search field alone', asyn
 })
 
 test('save a note, resume a reading position and remove it', async ({ page }) => {
-  await page.goto('/docs/notes/python/file-i-o')
+  await page.goto('/docs/mantra/2.2-xin-jing-hui-zhe')
   await page.locator('.article-tools .save').click()
   await expect(page.locator('.article-tools .save')).toHaveAttribute('aria-pressed', 'true')
   await page.evaluate(() => window.scrollTo(0, 760))
   await expect(page.locator('.reading-progress')).toBeVisible()
-  await expect.poll(() => page.evaluate(() => localStorage.getItem('zenbyte:progress'))).toContain('/docs/notes/python/file-i-o')
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('zenbyte:progress'))).toContain('/docs/mantra/2.2-xin-jing-hui-zhe')
   await page.goto('/saved')
   await page.locator('.catalog a.title').click()
   await page.getByRole('button', { name: /继续阅读/ }).click()
@@ -107,7 +110,7 @@ test('save a note, resume a reading position and remove it', async ({ page }) =>
 test('section navigation and touch controls at phone width', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ baseURL, viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true })
   await page.route('**/*', route => route.request().url().startsWith(baseURL + '/') ? route.continue() : route.abort())
-  for (const path of ['/', '/docs/', '/docs/notes/', '/docs/mantra/', '/docs/mantra/0-counter']) {
+  for (const path of ['/', '/docs/', '/docs/events/', '/docs/mantra/', '/docs/mantra/0-counter']) {
     await page.goto(path)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path).toBeTruthy()
   }
@@ -119,33 +122,31 @@ test('section navigation and touch controls at phone width', async ({ browser, b
   await expect(page.locator('main h1')).toContainText('楞严咒')
   await page.getByRole('button', { name: '打开导航' }).tap()
   await page.locator('#main-nav a[href="/docs/"]').tap()
-  await page.getByRole('combobox', { name: '花园主题' }).selectOption('sports')
-  await expect(page.locator('.catalog .entry')).toHaveCount(countArticles('docs/badminton'))
+  await page.getByRole('combobox', { name: '修行主题' }).selectOption('gatherings')
+  await expect(page.locator('.catalog .entry')).toHaveCount(countArticles('docs/events'))
   await page.close()
 })
 
-test('looping clips have playable sources and posters', async ({ page }) => {
-  await page.goto('/docs/badminton/badminton-gif')
-  const clip = page.locator('video').first()
-  await clip.evaluate(async el => {
-    const video = el as HTMLVideoElement
-    await video.play()
-    video.pause()
-  })
-  expect(await clip.evaluate(el => (el as HTMLVideoElement).videoWidth)).toBeGreaterThan(0)
+test('recitation images load and the original audio source remains available', async ({ page }) => {
+  await page.goto('/docs/mantra/2.1-da-bei-zhou')
+  const image = page.locator('.paper img').first()
+  await image.scrollIntoViewIfNeeded()
+  await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+  await expect(page.locator('.paper audio')).toBeVisible()
+  await expect(page.locator('.paper audio source')).toHaveAttribute('src', /\/dabeixinzhou\.mp3$/)
 })
 
 test('garden filters survive refresh and navigation through the same archive URL', async ({ page }) => {
   await page.goto('/')
-  const topic = page.locator('.paperaside a[href$="topic=experiments"]')
+  const topic = page.locator('.paperaside a[href$="topic=recitation"]')
   const count = Number(await topic.locator('small').textContent())
   await topic.click()
   await expect(page.locator('.catalog .entry')).toHaveCount(count)
   await page.locator('.stage-filter').filter({ hasText: '生长' }).click()
-  await page.getByRole('combobox', { name: '标签' }).selectOption('Python')
+  await page.getByRole('combobox', { name: '标签' }).selectOption('诵读')
   await page.reload()
-  await expect(page.getByRole('combobox', { name: '标签' })).toHaveValue('Python')
-  await expect(page.locator('.chips button[aria-pressed=true]').first()).toHaveText('实验')
+  await expect(page.getByRole('combobox', { name: '标签' })).toHaveValue('诵读')
+  await expect(page.locator('.chips button[aria-pressed=true]').first()).toHaveText('经咒诵读')
   await expect(page.locator('.stage-filter[aria-pressed=true]')).toContainText('生长')
   const matches = await page.locator('.catalog .entry').count()
   expect(matches).toBeGreaterThan(0)
@@ -159,8 +160,8 @@ test('garden filters survive refresh and navigation through the same archive URL
   await expect(page.locator('.catalog .entry')).toHaveCount(countArticles('docs'))
 })
 
-test('read, enlarge a diagram, share a stable link and follow a reading path', async ({ page }) => {
-  const path = '/docs/notes/network/how-http-workds'
+test('read, enlarge a poster, share a stable link and follow a reading path', async ({ page }) => {
+  const path = '/docs/events/guru-rinpoche-empowerment'
   await page.goto(path)
   await page.getByRole('button', { name: '分享文章' }).click()
   await expect(page.getByRole('textbox', { name: '文章链接' })).toHaveValue('https://zenbyte.biz' + path)
@@ -173,25 +174,30 @@ test('read, enlarge a diagram, share a stable link and follow a reading path', a
   await expect.poll(size).toBe(standard + 2)
   await page.getByRole('button', { name: '深色阅读' }).click()
   await expect(page.locator('html')).toHaveClass(/dark/)
-  await page.locator('.toc a[href="#mechanism"]').click()
-  await expect(page).toHaveURL(/#mechanism$/)
+  await page.locator('.toc a[href="#display"]').click()
+  await expect(page).toHaveURL(/#display$/)
   await page.locator('.paper img').first().click()
   await expect(page.getByRole('dialog', { name: '图片预览' })).toBeVisible()
   await page.keyboard.press('Escape')
-  await page.locator('.connections a[href$="/how-tcp-ip-works"]').click()
-  await expect(page.locator('.paper h1')).toContainText('How TCP/IP works')
+  await page.locator('.connections a[href$="/1.3-lian-shi-qi-ju"]').click()
+  await expect(page.locator('.paper h1')).toContainText('祈請蓮師')
 })
 
 test('direct article visits read existing local bookmarks and progress', async ({ page }) => {
-  const path = '/docs/notes/python/file-i-o'
+  const path = '/docs/mantra/2.2-xin-jing-hui-zhe'
   await page.goto('/')
   await page.evaluate(url => {
-    localStorage.setItem('zenbyte:saved', JSON.stringify([url]))
+    const retired = '/docs/notes/python/file-i-o'
+    localStorage.setItem('zenbyte:saved', JSON.stringify([url, retired]))
+    localStorage.setItem('zenbyte:recent', JSON.stringify([retired]))
     localStorage.setItem('zenbyte:progress', JSON.stringify({ [url]: 41 }))
   }, path)
   await page.goto(path)
   await expect(page.locator('.article-tools .save')).toHaveAttribute('aria-pressed', 'true')
   await expect(page.getByRole('button', { name: '继续阅读 41%' })).toBeVisible()
   await page.goto('/')
-  await expect(page.locator('.paperaside .recent')).toContainText('File & I/O')
+  await expect(page.locator('.paperaside .recent')).toContainText('心经')
+  await page.goto('/saved')
+  await expect(page.locator('.catalog a.title')).toHaveCount(1)
+  await expect(page.locator('.catalog a.title')).toHaveAttribute('href', path)
 })

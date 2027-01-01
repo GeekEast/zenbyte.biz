@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { ArrowRight, ArrowUpRight, CircleDot, CodeXml, Feather, FlaskConical, Flower2, Lightbulb } from '@lucide/vue'
+import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, CircleDot, Flower2, Sunrise } from '@lucide/vue'
 import { articles, findArticles, useLibrary, lastUpdate } from './library'
 import { topics, topicIds, filterURL } from '../sections'
 import { featured } from '../garden'
 import NoteList from './NoteList.vue'
 
-const icons = { engineering: CodeXml, thoughts: Lightbulb, experiments: FlaskConical, practice: Flower2, journal: Feather }
+const icons = { daily: Sunrise, recitation: BookOpen, special: Flower2, gatherings: CalendarDays }
 const { recent, progress } = useLibrary()
 const unfinished = computed(() => findArticles(recent.value).filter(a => progress.value[a.url] > 0 && progress.value[a.url] < 100).slice(0, 3))
 const selection = findArticles(featured)
@@ -18,7 +18,7 @@ const latest = [...articles].sort((a, b) => lastUpdate(b).localeCompare(lastUpda
     <div class="outer">
       <div class="titlefield">
         <h1>内在空间<span class="seal" aria-hidden="true">拾<br>记</span></h1>
-        <p>记录技术、修行与日常。</p>
+        <p>记录日常功课与法会见闻。</p>
         <a class="inkbutton" href="/docs/">翻阅笔记 <ArrowRight /></a>
       </div>
     </div>
@@ -31,12 +31,9 @@ const latest = [...articles].sort((a, b) => lastUpdate(b).localeCompare(lastUpda
       <NoteList :notes="latest" show-stage show-updates />
     </section>
     <aside class="paperaside">
-      <h2>花园主题</h2>
+      <h2>修行主题</h2>
       <a v-for="id in topicIds" :key="id" class="catlink" :href="filterURL('topic', id)">
-        <svg v-if="id === 'sports'" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">
-          <path d="m5 13 6 6a4.24 4.24 0 0 1-6-6Zm0 0L11 2l4 2 3 1 1 3 3 4-11 7m-3-3L18 5m-11 9 8-10m-5 13 9-9M4 15l5 5"/>
-        </svg>
-        <component v-else :is="icons[id]" />
+        <component :is="icons[id]" />
         <span>{{ topics[id] }}</span>
         <small>{{ articles.filter(a => a.topic === id).length }}</small>
       </a>
