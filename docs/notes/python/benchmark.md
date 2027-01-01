@@ -1,3 +1,10 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Python","Performance"]
+description: "Measure the elapsed time of a loop with a simple timer."
+---
+
 # Benchmark
 
 ```python

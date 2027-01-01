@@ -1,3 +1,10 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Python","Practice"]
+description: "Build a word guessing game that reveals letters as guesses match."
+---
+
 # Hangman
 - Jupyter Notebook
 

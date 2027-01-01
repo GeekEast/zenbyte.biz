@@ -1,3 +1,10 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Python","Syntax"]
+description: "Compare how the same program behaves with and without exception handling."
+---
+
 # Error Handling
 
 <aside>

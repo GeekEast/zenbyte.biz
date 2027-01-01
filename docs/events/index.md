@@ -1,14 +1,10 @@
 ---
-# https://vitepress.dev/reference/frontmatter-config#frontmatter-config
-title: Tech Event Records
+layout: archive
+section: events
+title: 活动见闻
 description: Documenting attended tech events, key points, and insights
-aside: false
-lastUpdated: false
-prev: false
-next: false
+intro: true
 ---
-
-# Tech Event Records
 
 Welcome to my Tech Event Records section! This is where I share my experiences from various technology-related events, including but not limited to:
 
@@ -17,6 +13,8 @@ Welcome to my Tech Event Records section! This is where I share my experiences f
 - Hackathons
 - Tech community meetups
 - Online webinars and live streams
+
+
 
 ## What's Included
 
@@ -36,7 +34,3 @@ Documenting these tech events is not just for review and sharing, but also for:
 - Tracking personal growth in the tech field
 - Sparking new ideas and inspiration
 - Sharing experiences with other tech enthusiasts
-
-## Start Exploring
-
-Please check the left sidebar menu and select an event record that interests you to start reading. I hope these records provide you with valuable information and inspiration!

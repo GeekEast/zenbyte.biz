@@ -1,3 +1,10 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Microservices","Messaging"]
+description: "Compare synchronous and asynchronous calls in a chain of services."
+---
+
 # Service Call Chain in Microservices
 
 ## Sync Communication
@@ -28,13 +35,13 @@
 
 - suitbale for  short-time **predictable** request-response.
 
-![image](./img/2024-04-02-21-14-04.png)
+<img loading="lazy" decoding="async" width="1920" height="983" src="./img/2024-04-02-21-14-04.webp" alt="Solution A: API Gateway Aggregation Pattern — 1">
 
 ### Solution B: Make chain calls as async
 
 - suitable for long-time **unpredictable** request.
 
-![image](./img/2024-04-02-21-14-13.png)
+<img loading="lazy" decoding="async" width="1920" height="1018" src="./img/2024-04-02-21-14-13.webp" alt="Solution B: Make chain calls as async — 2">
 
 ## API Gateway Pattern
 
@@ -70,7 +77,7 @@
 - Solution: spliting single API gateway into several small APIs → Backend for Frontend Pattern
 - Insights: Single Point of Failure → splitting into smaller pieces
 
-![image](./img/2024-04-02-21-14-23.png)
+<img loading="lazy" decoding="async" width="1920" height="1372" src="./img/2024-04-02-21-14-23.webp" alt="Single Point of Failure of API Gateway — 3">
 
 ### Backend for Frontend Pattern
 

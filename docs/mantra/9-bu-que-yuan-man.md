@@ -1,4 +1,9 @@
 ---
+date: '2024-10-25'
+lang: zh-CN
+tags: ["日常功课"]
+description: "日常功课结束时的补阙与回向。"
+order: 15
 aside: false
 ---
 

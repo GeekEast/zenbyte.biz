@@ -1,3 +1,10 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Python","Tools"]
+description: "Inspect local variables and pause execution while debugging."
+---
+
 # Debug
 
 

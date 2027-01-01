@@ -1,3 +1,10 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Python","Types"]
+description: "Examples of built-in data types and numeric operations."
+---
+
 # Data Types in Python
 
 - basic

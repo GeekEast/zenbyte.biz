@@ -1,3 +1,9 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Python","Practice"]
+description: "Reduce loop iterations by ruling out unnecessary cases."
+---
 
 # Boost Loop
 - use **if-else** to **replace** loop

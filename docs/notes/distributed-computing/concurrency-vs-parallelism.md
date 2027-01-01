@@ -1,3 +1,10 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Concurrency"]
+description: "A visual comparison of concurrent and parallel execution."
+---
+
 # Concurrency vs Parallelism
 
 ### Concurrency vs Parallelism
@@ -5,7 +12,7 @@
 - Multiple CPU cores: Parallelism with genuine simultaneous execution
 - Single CPU core: concurrency with interleaving of process in time to give appearance of simultaneous execution.
 
-![image](./img/2024-04-02-21-09-31.png)
+<img loading="lazy" decoding="async" width="1920" height="988" src="./img/2024-04-02-21-09-31.webp" alt="Concurrency vs Parallelism — 1">
 
 ### Reference
 

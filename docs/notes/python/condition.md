@@ -1,3 +1,10 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Python","Syntax"]
+description: "Compare one-line conditions, branch chains and conditional expressions."
+---
+
 # Condition
 - one line
 

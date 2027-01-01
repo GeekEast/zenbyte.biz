@@ -1,3 +1,9 @@
+---
+date: '2024-04-01'
+lang: en-US
+tags: ["Courses"]
+description: "Computer science courses grouped by subject, with links to find lectures and assignments."
+---
 
 # Top CS Courses
 

@@ -1,7 +1,13 @@
+---
+date: '2024-04-01'
+lang: zh-CN
+tags: ["网络"]
+description: "从应用层到物理层，按顺序梳理 OSI 七层模型。"
+---
 
 # OSI 7 Layers
 
-![image](./img/2024-04-01-20-52-39.png)
+<img loading="lazy" decoding="async" width="1920" height="1865" src="./img/2024-04-01-20-52-39.webp" alt="OSI 7 Layers · 1">
 
 **英语速记**：`All People Seem To Need Data Processing`.
 
@@ -47,7 +53,7 @@
 - 编码信号
 - **实际发送**
 
-![image](./img/2024-04-01-20-53-27.png)
+<img loading="lazy" decoding="async" width="1920" height="2721" src="./img/2024-04-01-20-53-27.webp" alt="第一层-Physical · 2">
 
 ## Reference
 

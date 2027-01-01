@@ -1,4 +1,9 @@
-
+---
+date: '2024-04-01'
+lang: zh-CN
+tags: ["网络","HTTP"]
+description: "对比 Cookie 与 Session 的保存位置和使用方式。"
+---
 
 # Cookie vs Session
 

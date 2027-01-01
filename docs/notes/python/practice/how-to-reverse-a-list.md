@@ -1,3 +1,10 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Python","Practice"]
+description: "Compare ways to reverse the order of items in a list."
+---
+
 # How to reverse a list
 
 - `while` loop

@@ -1,4 +1,8 @@
 ---
+date: '2024-05-15'
+lang: zh-CN
+tags: ["训练","资源"]
+description: "按发力、挥拍、网前处理和站位分类的教学视频。"
 outline: deep
 ---
 

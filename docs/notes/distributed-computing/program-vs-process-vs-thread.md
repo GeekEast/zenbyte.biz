@@ -1,3 +1,10 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Concurrency"]
+description: "How a program relates to running processes and their threads."
+---
+
 # Program vs Process vs Thread
 
 ### Program
@@ -22,7 +29,7 @@
     - `Inter-communication` is **expensive**.
     - `Robust`: One failed won't cause another to fail.
 
-![image](./img/2024-04-02-21-10-28.png)
+<img loading="lazy" decoding="async" width="1920" height="1474" src="./img/2024-04-02-21-10-28.webp" alt="Process — 1">
 
 ### Thread
 
@@ -36,7 +43,7 @@
     - Inter-communication is **less expensive**
     - **Vulnerable**: one fail can cause another to fail in the same process.
 
-![image](./img/2024-04-02-21-10-40.png)
+<img loading="lazy" decoding="async" width="1920" height="1662" src="./img/2024-04-02-21-10-40.webp" alt="Thread — 2">
 
 ### Summary
 
@@ -49,7 +56,7 @@
 - Threads can talk with each other more `easily` than processes can
 - Threads are `vulnerable` to problems caused by other threads in the same process.
 
-![image](./img/2024-04-02-21-10-51.png)
+<img loading="lazy" decoding="async" width="1920" height="1210" src="./img/2024-04-02-21-10-51.webp" alt="Summary — 3">
 
 <aside>
 💡 对操作系统来说，线程是最小的执行单元，进程是最小的资源管理单元。

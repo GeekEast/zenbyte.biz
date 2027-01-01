@@ -1,3 +1,9 @@
+---
+date: '2024-04-02'
+lang: en-US
+tags: ["Python","Syntax"]
+description: "Control line endings when printing text to the console."
+---
 
 # Console
 ```python

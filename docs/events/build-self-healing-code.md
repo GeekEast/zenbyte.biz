@@ -1,3 +1,10 @@
+---
+date: '2024-04-10'
+lang: en-US
+tags: ["AWS","AI"]
+description: "How a code companion can use generative AI to help repair failing code."
+---
+
 # Build self-healing code with generative AI on AWS
 
 - error happens
@@ -12,7 +19,7 @@
 
 ## Self-healing Code
 
-<p align="center"><img style="display: block; width: 600px; margin: 0 auto;" src="./img/2024-04-10-11-52-06.png" alt="no image found"></p>
+<p align="center"><img loading="lazy" decoding="async" width="1920" height="1327" style="display: block; width: 600px; margin: 0 auto;" src="./img/2024-04-10-11-52-06.webp" alt="Self-healing Code — 1"></p>
 
 1. clone source code
 2. create prompt

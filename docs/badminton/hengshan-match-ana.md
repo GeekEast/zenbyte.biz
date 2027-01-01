@@ -1,8 +1,15 @@
+---
+date: '2024-04-27'
+lang: zh-CN
+tags: ["双打","比赛"]
+description: "从发接发到前场封网，跟着比赛录像拆解关键球路。"
+---
+
 # 阿山-亨德拉 vs 李洋-李哲辉
 
 ## 比赛视频
 
-<iframe width="100%" height="400" src="https://www.youtube.com/embed/CcJxj3a2aCQ?si=VRndQ395fnWDCAu6" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe loading="lazy" width="100%" height="400" src="https://www.youtube.com/embed/CcJxj3a2aCQ?si=VRndQ395fnWDCAu6" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 球路分析
 <!-- examples -->
@@ -10,7 +17,7 @@
 <!-- // [!code warning] -->
 <!-- // [!code error] -->
 
-<p align="center"><img style="display: block; width: 600px; margin: 0 auto;" src="./img/2024-04-27-01-14-44.png" alt="no image found"></p>
+<p align="center"><img loading="lazy" decoding="async" width="1038" height="550" style="display: block; width: 600px; margin: 0 auto;" src="./img/2024-04-27-01-14-44.webp" alt="球路分析 · 1"></p>
 
 ```diff:line-numbers
 # 发球: 发2号区 -> 向T字区移动 -> 准备封网
@@ -45,7 +52,7 @@
 ```
 
 
-<p align="center"><img style="display: block; width: 600px; margin: 0 auto;" src="./img/2024-04-27-01-14-44.png" alt="no image found"></p>
+<p align="center"><img loading="lazy" decoding="async" width="1038" height="550" style="display: block; width: 600px; margin: 0 auto;" src="./img/2024-04-27-01-14-44.webp" alt="前封: 得分 · 2"></p>
 
 ```diff:line-numbers
 # 发球: 发一号位准备T字区封网
@@ -79,7 +86,7 @@
 ```
 
 
-<p align="center"><img style="display: block; width: 600px; margin: 0 auto;" src="./img/2024-04-27-01-14-44.png" alt="no image found"></p>
+<p align="center"><img loading="lazy" decoding="async" width="1038" height="550" style="display: block; width: 600px; margin: 0 auto;" src="./img/2024-04-27-01-14-44.webp" alt="下压 · 3"></p>
 
 ```diff:line-numbers
 阿山: 右半区偷4号区

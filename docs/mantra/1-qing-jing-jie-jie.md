@@ -1,4 +1,9 @@
 ---
+date: '2024-10-25'
+lang: zh-CN
+tags: ["日常功课"]
+description: "念诵前的清净与结界仪轨。"
+order: 2
 aside: false
 ---
 

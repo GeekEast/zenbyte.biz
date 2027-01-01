@@ -1,5 +1,9 @@
-
-
+---
+date: '2024-04-09'
+lang: en-US
+tags: ["Housing"]
+description: "Personal notes on inspections, photography and tenancy during a property sale."
+---
 
 # Sale of rented premises
 

@@ -1,4 +1,11 @@
-# How TCP/TP works
+---
+date: '2024-04-01'
+lang: zh-CN
+tags: ["网络","TCP/IP"]
+description: "从主机寻址到端口和可靠传输，追踪数据包如何到达应用。"
+---
+
+# How TCP/IP works
 
 ## 问题
 

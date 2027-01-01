@@ -1,4 +1,8 @@
 ---
+date: '2024-04-07'
+lang: en-US
+tags: ["Agile","Planning"]
+description: "Who writes and reviews each document from product requirements through release."
 prev: false
 ---
 

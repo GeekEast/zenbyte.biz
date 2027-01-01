@@ -1,10 +1,17 @@
+---
+date: '2024-05-17'
+lang: zh-CN
+tags: ["训练","双打"]
+description: "唐教练第二课的中场推球、后场杀球和网前处理要点。"
+---
+
 # 唐教练羽毛球第二课
 
 <VPTeamMembers size="small" :members="members" />
 
 ## 反手中场推球
 
-<p align="left"><img style="display: block; width: 200px; " src="./img/2024-05-17-19-17-48.png" alt="no image found"></p>
+<p align="left"><img loading="lazy" decoding="async" width="586" height="1078" style="display: block; width: 200px; " src="./img/2024-05-17-19-17-48.webp" alt="反手中场推球 · 1"></p>
 
 - 在脚移动的过程中引拍，引拍主要靠手腕
 - 脚先落地，落地后击球
@@ -12,7 +19,7 @@
 
 ## 正手中场推球
 
-<p align="left"><img style="display: block; width: 200px; " src="./img/2024-05-17-19-20-34.png" alt="no image found"></p>
+<p align="left"><img loading="lazy" decoding="async" width="582" height="1068" style="display: block; width: 200px; " src="./img/2024-05-17-19-20-34.webp" alt="正手中场推球 · 2"></p>
 
 - 脚移动中引拍 引拍时先手背位置引拍 **拍头外侧向后引**
 - 脚先落地 **脚后跟先落地 落地时左脚跟进 右脚蓄力准备回位**
@@ -20,7 +27,7 @@
 
 ## 后场杀球连贯
 
-<p align="left"><img style="display: block; width: 200px; " src="./img/2024-05-17-19-22-49.png" alt="no image found"></p>
+<p align="left"><img loading="lazy" decoding="async" width="572" height="1068" style="display: block; width: 200px; " src="./img/2024-05-17-19-22-49.webp" alt="后场杀球连贯 · 3"></p>
 
 - 正手杀球 **垫步**回到中间位置
 - **后退步伐最大三步** 移动到左手位 正手击球 击打之后垫步回到中位
@@ -28,7 +35,7 @@
 
 ## 正手前场挡网
 
-<p align="left"><img style="display: block; width: 200px; " src="./img/2024-05-18-17-01-01.png" alt="no image found"></p>
+<p align="left"><img loading="lazy" decoding="async" width="480" height="878" style="display: block; width: 200px; " src="./img/2024-05-18-17-01-01.webp" alt="正手前场挡网 · 4"></p>
 
 
 - 脚下注意移动 左右垫步 找球的位置
@@ -37,7 +44,7 @@
 
 ## 反手前场挡网
 
-<p align="left"><img style="display: block; width: 200px; " src="./img/2024-05-18-17-01-14.png" alt="no image found"></p>
+<p align="left"><img loading="lazy" decoding="async" width="468" height="886" style="display: block; width: 200px; " src="./img/2024-05-18-17-01-14.webp" alt="反手前场挡网 · 5"></p>
 
 - 脚下注意移动 左右垫步 找球的位置
 - 重心不能太低 保持放松中立位
@@ -45,7 +52,7 @@
 
 ## 正手前场封网
 
-<p align="left"><img style="display: block; width: 200px; "  src="./img/2024-05-18-17-01-27.png" alt="no image found"></p>
+<p align="left"><img loading="lazy" decoding="async" width="474" height="856" style="display: block; width: 200px; " src="./img/2024-05-18-17-01-27.webp" alt="正手前场封网 · 6"></p>
 
 - 近网可以轻微苍蝇拍
 - 站在发球线上
@@ -54,7 +61,7 @@
 
 ## 反手中场挡网
 
-<p align="left"><img style="display: block; width: 200px; " src="./img/2024-05-18-17-01-42.png" alt="no image found"></p>
+<p align="left"><img loading="lazy" decoding="async" width="458" height="854" style="display: block; width: 200px; " src="./img/2024-05-18-17-01-42.webp" alt="反手中场挡网 · 7"></p>
 
 - 不要过度压力重心 保持左右脚能够移动
 - 注意手腕引拍击打 **手臂不要动！**
