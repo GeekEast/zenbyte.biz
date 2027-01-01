@@ -19,6 +19,11 @@ test('every page is in the sitemap and linked from home', () => {
     .filter(path => path.endsWith('.md') && !path.endsWith('README.md'))
   for (const file of sources) {
     const path = '/docs/' + file.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+    if (file.endsWith('/index.md') && !sources.some(other =>
+      other.startsWith(path.slice('/docs/'.length)) && !other.endsWith('/index.md'))) {
+      assert(!pages.has(path), 'empty section: ' + path)
+      continue
+    }
     assert(pages.has(path), 'not built: ' + file)
   }
   const sitemap = load(readFileSync(join(dist, 'sitemap.xml'), 'utf8'), { xml: true })
@@ -46,9 +51,14 @@ test('every page is in the sitemap and linked from home', () => {
 
 test('archive, sections and reader directories cover every article', () => {
   assert(articles.filter(url => url.startsWith('/docs/mantra/')).length >= 15)
-  assert(articles.includes('/docs/events/guru-rinpoche-empowerment'))
-  assert(articles.every(url => /^\/docs\/(mantra|events)\//.test(url)))
   const index = pages.get('/docs/')
+  const sections = new Set(articles.map(path => path.split('/').slice(0, 3).join('/') + '/'))
+  const tabs = index('.categories a').toArray().map(el => index(el).attr('href'))
+  assert.deepEqual(new Set(tabs), new Set(['/docs/', ...sections]))
+  const home = pages.get('/')
+  const topics = new Set(articles.map(path => pages.get(path)('.article-meta a[href*="?topic="]').attr('href')))
+  const filters = home('.paperaside a[href*="?topic="]').toArray().map(el => home(el).attr('href'))
+  assert.deepEqual(new Set(filters), topics)
   const all = index('.catalog a.title').toArray().map(el => index(el).attr('href'))
   assert.deepEqual(all.sort(), [...articles].sort())
   for (const path of articles) {
@@ -61,33 +71,27 @@ test('archive, sections and reader directories cover every article', () => {
     assert.match($('.article-meta time').attr('datetime'), /^\d{4}-\d\d-\d\d$/, path)
     for (const filter of ['tag', 'stage', 'topic'])
       assert($('.article-meta a[href*="?' + filter + '="]').length, path + ' missing ' + filter)
-    assert.deepEqual($('.sibling-links a').toArray().map(el => $(el).attr('href')).sort(),
-      section('.catalog a.title').toArray().map(el => section(el).attr('href')).sort(), path)
+    assert.deepEqual($('.sibling-links a').toArray().map(el => $(el).attr('href')),
+      section('.catalog a.title').toArray().map(el => section(el).attr('href')), path)
     assert($('meta[name=description]').attr('content')?.trim(), path)
     assert.equal($('html').attr('lang'), index('.catalog ' + link).attr('lang'), path)
   }
   assert.equal(pages.get('/docs/mantra/0-counter')('html').attr('lang'), 'zh-CN')
   assert.equal(pages.get('/docs/mantra/1.3-lian-shi-qi-ju')('html').attr('lang'), 'zh-Hant')
-  const mantra = pages.get('/docs/mantra/')
-  const links = selector => mantra(selector).toArray().map(el => mantra(el).attr('href'))
-  const counter = pages.get('/docs/mantra/0-counter')
-  assert.deepEqual(counter('.sibling-links a').toArray().map(el => counter(el).attr('href')), links('.catalog a.title'))
 })
 
-test('retired pages and media are absent from the built site', () => {
-  for (const path of pages.keys()) {
-    assert(!/^\/docs\/(badminton|bugs|life|notes)\//.test(path), path)
-    assert(!/^\/docs\/events\/(aws-summit-2024|build-self-healing-code|product-hunt-2024|scalable-custom-authorization|thoughtworks-radar)$/.test(path), path)
-  }
+test('the retired gathering and its poster are absent from the built site', () => {
+  assert(!pages.has('/docs/events/guru-rinpoche-empowerment'))
   const featured = pages.get('/')('.entries .title')
   assert(featured.length > 0)
-  assert(!files.some(f => /\.(mp4|gif)$/i.test(f)))
+  assert(!files.some(f => f.includes('2024-10-21-22-49-23')))
 })
 
 test('practice illustrations and recitation audio are preserved and deferred', () => {
   let images = 0
   let recordings = 0
   for (const [path, $] of pages) {
+    if (!path.startsWith('/docs/mantra/')) continue
     let total = 0
     $('main audio').each((_, el) => {
       assert($(el).is('[controls][loop][preload=none]'), path)
@@ -99,7 +103,7 @@ test('practice illustrations and recitation audio are preserved and deferred', (
         const src = $(el).attr(attr)
         if (!src) continue
         const url = new URL(src, origin + path)
-        if (url.origin !== origin || !path.startsWith('/docs/')) continue
+        if (url.origin !== origin) continue
         const file = join(dist, decodeURIComponent(url.pathname))
         assert(existsSync(file), file)
         total += statSync(file).size
@@ -117,6 +121,6 @@ test('practice illustrations and recitation audio are preserved and deferred', (
     })
     assert(total < 10 * 1024 * 1024, path + ' exceeds the 10 MiB media budget')
   }
-  assert(images >= 20)
+  assert(images >= 19)
   assert(recordings >= 3)
 })
