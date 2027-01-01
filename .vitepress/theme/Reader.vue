@@ -1,15 +1,17 @@
 <script setup lang="ts">
+import { useUI } from './interface'
 import { computed, nextTick, onMounted, ref } from 'vue'
 import { ArrowLeft, ArrowRight, List, X, ZoomOut } from '@lucide/vue'
 import { useData } from 'vitepress'
 import { useEventListener, useThrottleFn } from '@vueuse/core'
-import { filterURL, sections, sectionURL, sectionOrder, topics, type Article } from '../sections'
+import { filterURL, sectionURL, sectionOrder, type Article } from '../sections'
 import { articles, useLibrary } from './library'
 import StageMark from './StageMark.vue'
 import ArticleTools from './ArticleTools.vue'
 import Connections from './Connections.vue'
 import Comments from './Comments.vue'
 
+const ui = useUI()
 const props = defineProps<{ note: Article }>()
 const { page } = useData()
 const { progress, recent, size } = useLibrary()
@@ -78,51 +80,51 @@ function resume() {
           <Content class="vp-doc prose" :lang="note.lang" @click="showPhoto" />
           <div class="article-meta">
             <div class="meta">
-              <time :datetime="note.date">{{ note.date.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1 年 $2 月 $3 日') }}</time>
+              <time :datetime="note.date">{{ ui.date(note.date) }}</time>
               <i></i>
-              <a v-for="tag in note.tags" :key="tag" :href="filterURL('tag', tag)">#{{ tag }}</a>
-              <a :href="filterURL('topic', note.topic)">{{ topics[note.topic] }}</a>
+              <a v-for="tag in note.tags" :lang="note.lang" :key="tag" :href="filterURL('tag', tag)">#{{ tag }}</a>
+              <a :href="filterURL('topic', note.topic)">{{ ui.topics[note.topic] }}</a>
               <a :href="filterURL('stage', note.stage)"><StageMark :stage="note.stage" /></a>
-              <button v-if="resumeAt" class="resume" @click="resume">继续阅读 {{ resumeAt }}%</button>
-              <span v-else-if="progress[note.url] === 100" class="readpct">已读</span>
+              <button v-if="resumeAt" class="resume" @click="resume">{{ ui.resume }} {{ resumeAt }}%</button>
+              <span v-else-if="progress[note.url] === 100" class="readpct">{{ ui.read }}</span>
             </div>
             <details v-if="outline.length" class="mobiletoc">
-              <summary>本篇目录</summary>
-              <a v-for="h in outline" :key="h.slug" :href="h.link" :class="{ sub: h.level === 3 }">{{ h.title }}</a>
+              <summary>{{ ui.contents }}</summary>
+              <a v-for="h in outline" :key="h.slug" :lang="note.lang" :href="h.link" :class="{ sub: h.level === 3 }">{{ h.title }}</a>
             </details>
           </div>
         </article>
         <Connections :note="note" />
-        <nav class="neighbours" aria-label="同栏翻页">
-          <a v-if="previous" :href="previous.url"><span class="inline"><ArrowLeft />上一篇</span>{{ previous.title }}</a>
-          <a v-if="next" :href="next.url" class="next"><span class="inline">下一篇<ArrowRight /></span>{{ next.title }}</a>
+        <nav class="neighbours" :aria-label="ui.sectionNotes">
+          <a v-if="previous" :href="previous.url"><span class="inline"><ArrowLeft />{{ ui.previous }}</span><span :lang="previous.lang">{{ previous.title }}</span></a>
+          <a v-if="next" :href="next.url" class="next"><span class="inline">{{ ui.next }}<ArrowRight /></span><span :lang="next.lang">{{ next.title }}</span></a>
         </nav>
         <Comments />
       </div>
       <aside class="toc">
         <div class="tocinner">
-          <nav v-if="outline.length" aria-label="本篇目录">
-            <h2>本篇目录</h2>
-            <a v-for="h in outline" :key="h.slug" :href="h.link" :class="{ sub: h.level === 3 }"
+          <nav v-if="outline.length" :aria-label="ui.contents">
+            <h2>{{ ui.contents }}</h2>
+            <a v-for="h in outline" :key="h.slug" :lang="note.lang" :href="h.link" :class="{ sub: h.level === 3 }"
               :aria-current="active === h.slug ? 'location' : undefined">{{ h.title }}</a>
           </nav>
-          <button class="inline directory" @click="drawer?.showModal()"><List />栏目目录</button>
-          <a class="inline goBack" :href="sectionURL(note.section)"><ArrowLeft />返回{{ sections[note.section] }}</a>
+          <button class="inline directory" @click="drawer?.showModal()"><List />{{ ui.directory }}</button>
+          <a class="inline goBack" :href="sectionURL(note.section)"><ArrowLeft />{{ ui.back }}{{ ui.sections[note.section] }}</a>
         </div>
       </aside>
     </div>
-    <dialog ref="drawer" class="garden-dialog" aria-label="栏目目录" @click.self="drawer?.close()">
+    <dialog ref="drawer" class="garden-dialog" :aria-label="ui.directory" @click.self="drawer?.close()">
       <div class="dialog-head">
-        <h2>{{ sections[note.section] }}</h2>
-        <button class="iconbtn" aria-label="关闭目录" @click="drawer?.close()"><X /></button>
+        <h2>{{ ui.sections[note.section] }}</h2>
+        <button class="iconbtn" :aria-label="ui.closeDirectory" @click="drawer?.close()"><X /></button>
       </div>
-      <nav class="sibling-links" aria-label="栏目内的笔记">
+      <nav class="sibling-links" :aria-label="ui.sectionNotes">
         <a v-for="a in siblings" :key="a.url" :href="a.url" :lang="a.lang" :aria-current="note.url === a.url ? 'page' : undefined"
           @click="drawer?.close()">{{ a.title }}</a>
       </nav>
     </dialog>
-    <dialog ref="lightbox" class="lightbox" aria-label="图片预览" @click="lightbox?.close()">
-      <button class="iconbtn" aria-label="关闭大图"><ZoomOut /></button>
+    <dialog ref="lightbox" class="lightbox" :aria-label="ui.preview" @click="lightbox?.close()">
+      <button class="iconbtn" :aria-label="ui.closeImage"><ZoomOut /></button>
       <img v-if="photo.src" :src="photo.src" :alt="photo.alt">
     </dialog>
   </div>

@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { useUI } from './interface'
 import { ref } from 'vue'
 import { useEventListener, useMounted, useStorage } from '@vueuse/core'
 
+const ui = useUI()
 const count = useStorage('zenbyte:counter', 0, undefined, {
   initOnMounted: true,
   serializer: {
@@ -32,18 +34,18 @@ useEventListener('keydown', event => {
 </script>
 
 <template>
-  <div class="counter" :aria-busy="!ready">
-    <output aria-label="当前次数">{{ ready ? String(count).padStart(4, '0') : '----' }}</output>
+  <div class="counter" :lang="ui.lang" :aria-busy="!ready">
+    <output :aria-label="ui.currentCount">{{ ready ? String(count).padStart(4, '0') : '----' }}</output>
     <div class="steps">
-      <button type="button" aria-label="减一" :disabled="!ready || count <= 0" @click="change(-1)">−</button>
-      <button type="button" aria-label="加一" :disabled="!ready || count >= 9999" @click="change(1)">+</button>
+      <button type="button" :aria-label="ui.less" :disabled="!ready || count <= 0" @click="change(-1)">−</button>
+      <button type="button" :aria-label="ui.more" :disabled="!ready || count >= 9999" @click="change(1)">+</button>
     </div>
     <template v-if="confirming">
-      <button type="button" @click="change(-count)">确认清零</button>
-      <button type="button" @click="confirming = false">取消</button>
+      <button type="button" @click="change(-count)">{{ ui.confirmReset }}</button>
+      <button type="button" @click="confirming = false">{{ ui.cancel }}</button>
     </template>
-    <button v-else type="button" :disabled="!count" @click="confirming = true">清零</button>
-    <p>按 ← 或 [ 减一，按 → 或 ] 加一。计数保存在当前浏览器中。</p>
+    <button v-else type="button" :disabled="!count" @click="confirming = true">{{ ui.reset }}</button>
+    <p>{{ ui.counterHelp }}</p>
   </div>
 </template>
 
