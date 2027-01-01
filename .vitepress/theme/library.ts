@@ -1,9 +1,11 @@
 import { useStorage } from '@vueuse/core'
 import { inject, provide, type InjectionKey } from 'vue'
 import { data } from './articles.data'
-import type { Article } from '../sections'
+import { sectionIds, topicIds, type Article } from '../sections'
 
 export const articles = data
+export const publishedSections = sectionIds.filter(id => articles.some(a => a.section === id))
+export const publishedTopics = topicIds.filter(id => articles.some(a => a.topic === id))
 export const lastUpdate = (a: Article) => a.updates.reduce((latest, item) =>
   item.date > latest ? item.date : latest, a.date)
 export const byURL = new Map(articles.map(a => [a.url, a]))

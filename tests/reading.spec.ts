@@ -28,13 +28,13 @@ test('filter the archive, reload, and open a tagged note', async ({ page }) => {
   await expect(page.getByRole('combobox', { name: '标签' })).toHaveValue('日常功课')
 })
 
-test('search in English and Chinese without third-party calls', async ({ page }) => {
+test('local search finds practice notes and excludes the retired event', async ({ page }) => {
   await page.goto('/')
   await page.locator('.DocSearch-Button').click()
   const input = page.locator('#localsearch-input')
-  await input.fill('Retrospective')
-  await expect(page.locator('.result').first()).toContainText('莲师')
-  await input.fill('Jupyter')
+  await input.fill('心经')
+  await expect(page.locator('.result').first()).toContainText('心经')
+  await input.fill('灌顶大法会')
   await expect(page.getByText('没有找到相关笔记', { exact: false })).toBeVisible()
   await expect(page.locator('.result')).toHaveCount(0)
   await input.fill('功课')
@@ -110,7 +110,7 @@ test('save a note, resume a reading position and remove it', async ({ page }) =>
 test('section navigation and touch controls at phone width', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ baseURL, viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true })
   await page.route('**/*', route => route.request().url().startsWith(baseURL + '/') ? route.continue() : route.abort())
-  for (const path of ['/', '/docs/', '/docs/events/', '/docs/mantra/', '/docs/mantra/0-counter']) {
+  for (const path of ['/', '/docs/', '/docs/mantra/', '/docs/mantra/2.2-xin-jing-hui-zhe', '/docs/mantra/0-counter']) {
     await page.goto(path)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path).toBeTruthy()
   }
@@ -122,8 +122,8 @@ test('section navigation and touch controls at phone width', async ({ browser, b
   await expect(page.locator('main h1')).toContainText('楞严咒')
   await page.getByRole('button', { name: '打开导航' }).tap()
   await page.locator('#main-nav a[href="/docs/"]').tap()
-  await page.getByRole('combobox', { name: '修行主题' }).selectOption('gatherings')
-  await expect(page.locator('.catalog .entry')).toHaveCount(countArticles('docs/events'))
+  await page.getByRole('combobox', { name: '笔记主题' }).selectOption('recitation')
+  await expect(page.locator('.catalog a.title')).toContainText([/大悲咒/, /心经/, /楞严咒/])
   await page.close()
 })
 
@@ -160,8 +160,8 @@ test('garden filters survive refresh and navigation through the same archive URL
   await expect(page.locator('.catalog .entry')).toHaveCount(countArticles('docs'))
 })
 
-test('read, enlarge a poster, share a stable link and follow a reading path', async ({ page }) => {
-  const path = '/docs/events/guru-rinpoche-empowerment'
+test('read, enlarge an illustration, share a stable link and follow a reading path', async ({ page }) => {
+  const path = '/docs/mantra/2.1-da-bei-zhou'
   await page.goto(path)
   await page.getByRole('button', { name: '分享文章' }).click()
   await expect(page.getByRole('textbox', { name: '文章链接' })).toHaveValue('https://zenbyte.biz' + path)
@@ -174,20 +174,21 @@ test('read, enlarge a poster, share a stable link and follow a reading path', as
   await expect.poll(size).toBe(standard + 2)
   await page.getByRole('button', { name: '深色阅读' }).click()
   await expect(page.locator('html')).toHaveClass(/dark/)
-  await page.locator('.toc a[href="#display"]').click()
-  await expect(page).toHaveURL(/#display$/)
+  await page.locator('.toc .directory').click()
+  await expect(page.locator('.sibling-links a[aria-current]')).toHaveAttribute('href', path)
+  await page.keyboard.press('Escape')
   await page.locator('.paper img').first().click()
   await expect(page.getByRole('dialog', { name: '图片预览' })).toBeVisible()
   await page.keyboard.press('Escape')
-  await page.locator('.connections a[href$="/1.3-lian-shi-qi-ju"]').click()
-  await expect(page.locator('.paper h1')).toContainText('祈請蓮師')
+  await page.locator('.connections a[href$="/2.2-xin-jing-hui-zhe"]').click()
+  await expect(page.locator('.paper h1')).toContainText('心经')
 })
 
 test('direct article visits read existing local bookmarks and progress', async ({ page }) => {
   const path = '/docs/mantra/2.2-xin-jing-hui-zhe'
   await page.goto('/')
   await page.evaluate(url => {
-    const retired = '/docs/notes/python/file-i-o'
+    const retired = '/docs/events/guru-rinpoche-empowerment'
     localStorage.setItem('zenbyte:saved', JSON.stringify([url, retired]))
     localStorage.setItem('zenbyte:recent', JSON.stringify([retired]))
     localStorage.setItem('zenbyte:progress', JSON.stringify({ [url]: 41 }))

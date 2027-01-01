@@ -1,12 +1,12 @@
 ---
 layout: about
 title: 关于 ZenByte
-description: 内在空间，收录日常念诵、经咒、专修和法会记录。
+description: 内在空间，记录学习、实践与修行的个人手记。
 ---
 
-这里是 ZenByte 的「内在空间」，一座记录修行的数字花园。
+这里是 ZenByte 的「内在空间」，一座记录学习、实践与修行的数字花园。
 
-[日常念诵](/docs/mantra/) 按功课顺序编排。从清净结界、皈依发心到圆满回向，可以依次翻阅，也可以直接查找[经咒](/docs/?topic=recitation)或[专修](/docs/?topic=special)。[法会记录](/docs/events/) 收录法会日程、筹备经过和事后回顾。
+[日常念诵](/docs/mantra/) 按功课顺序编排。从清净结界、皈依发心到圆满回向，可以依次翻阅，也可以直接查找[经咒](/docs/?topic=recitation)或[专修](/docs/?topic=special)。
 
 ## 计数与续读
 

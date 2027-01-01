@@ -1,16 +1,24 @@
 # ZenByte
 
-ZenByte 是一座记录修行的数字花园。日常功课、经咒诵读和专修收录在 `docs/mantra/`，法会记录收录在 `docs/events/`。首页是 `index.md`，全部笔记在 `docs/index.md`，收藏在 `saved.md`，网站介绍和联系方式在 `about.md`。
+ZenByte 是一座记录学习、实践与修行的数字花园。首页是 `index.md`，全部笔记在 `docs/index.md`，收藏在 `saved.md`，网站介绍和联系方式在 `about.md`。
+
+每个栏目保留一份 `index.md`。加入第一篇笔记后，下次构建会自动发布该栏目并更新导航、搜索和站点地图。空栏目不会发布。
+
+| 栏目 | 存放位置 | 写作建议 |
+| --- | --- | --- |
+| 日常念诵 | `docs/mantra/` | 记录功课次第、经咒诵读和专修。用 `order` 标记顺序。 |
+| 项目实践 | `docs/projects/` | 用[项目复盘模板](templates/project.md)记录项目中的实际取舍、AI 的参与、验证和失败经验。 |
+| 道家知识 | `docs/tao/` | 用[道家笔记模板](templates/tao.md)整理如《金光咒》这样的主题，区分原文、出处、不同说法和个人体会。 |
 
 ## 写一篇手记
 
-1. 将 [笔记模板](templates/note.md) 复制到本地的 `private/` 里，记下修持经过、体会与疑问。经文和个人体会分开写，标明出处。
+1. 将[通用笔记模板](templates/note.md)或上面的专用模板复制到本地的 `private/` 里，填好日期、标题、描述和标签。
 2. 发布前核对事实、日期、引用和隐私。将整理好的 Markdown 放进 `docs/` 对应栏目，保留一个一级标题。根目录的 `private/` 已排除在 Git 和站点构建之外。放进 `docs/` 的文章会公开，包括萌芽阶段的文章。
 3. 保持文件名和目录稳定，避免破坏分享网址、评论、收藏和阅读进度。新认识写在原文后，注明日期，在 `updates` 里写一句变更摘要。首页的「最近更新」按最新补记或原始日期排序。
 
 | 可选字段 | 用法 |
 | --- | --- |
-| `topic` | `daily` 日常功课、`recitation` 经咒诵读、`special` 专修、`gatherings` 法会见闻。留空时按栏目和标签归类。 |
+| `topic` | 默认按栏目和标签归类。可选 `daily` 日常功课、`recitation` 经咒诵读、`special` 专修、`engineering` 技术复盘或 `tao` 道家知识。 |
 | `stage` | `seed` 萌芽、`growing` 生长、`evergreen` 成熟。默认生长，只有作者复核后才标为成熟。 |
 | `related` | 填站内文章路径列表，如 `['/docs/mantra/2.2-xin-jing-hui-zhe']`。正文里的站内 Markdown 链接也会自动生成反向链接。 |
 | `updates` | 填由 `date` 和 `note` 组成的列表，格式见模板。内容会呈现在文末的「成长记录」中。 |

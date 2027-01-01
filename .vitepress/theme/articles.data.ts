@@ -1,7 +1,7 @@
 import { createContentLoader } from 'vitepress'
 import { load } from 'cheerio'
 import { sectionIds, stageIds, topicIds, type Article, type Section } from '../sections'
-import { featured, paths, practiceTopic } from '../garden'
+import { defaultTopic, featured, paths } from '../garden'
 
 declare const data: Article[]
 export { data }
@@ -22,7 +22,7 @@ export default createContentLoader('docs/**/*.md', {
     return notes.map(({ url, src, html, frontmatter: fm }): Article => {
       const title = fm.title || src?.match(/^#\s+(.+)$/m)?.[1]?.trim()
       const section = url.split('/')[2] as Section
-      const topic = fm.topic ?? practiceTopic(section, fm.tags ?? [])
+      const topic = fm.topic ?? defaultTopic(section, fm.tags ?? [])
       const stage = fm.stage ?? 'growing'
       if (!title || !fm.description || !fm.date || !fm.lang || !fm.tags?.length ||
           !sectionIds.includes(section) || !topicIds.includes(topic) || !stageIds.includes(stage))

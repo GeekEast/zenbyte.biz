@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, CircleDot, Flower2, Sunrise } from '@lucide/vue'
-import { articles, findArticles, useLibrary, lastUpdate } from './library'
-import { topics, topicIds, filterURL } from '../sections'
+import { ArrowRight, ArrowUpRight, BookOpen, CircleDot, Flower2, FolderCode, Mountain, Sunrise } from '@lucide/vue'
+import { articles, findArticles, publishedTopics, useLibrary, lastUpdate } from './library'
+import { topics, filterURL } from '../sections'
 import { featured } from '../garden'
 import NoteList from './NoteList.vue'
 
-const icons = { daily: Sunrise, recitation: BookOpen, special: Flower2, gatherings: CalendarDays }
+const icons = { daily: Sunrise, recitation: BookOpen, special: Flower2, engineering: FolderCode, tao: Mountain }
 const { recent, progress } = useLibrary()
 const unfinished = computed(() => findArticles(recent.value).filter(a => progress.value[a.url] > 0 && progress.value[a.url] < 100).slice(0, 3))
 const selection = findArticles(featured)
@@ -18,7 +18,7 @@ const latest = [...articles].sort((a, b) => lastUpdate(b).localeCompare(lastUpda
     <div class="outer">
       <div class="titlefield">
         <h1>内在空间<span class="seal" aria-hidden="true">拾<br>记</span></h1>
-        <p>记录日常功课与法会见闻。</p>
+        <p>记下所学与亲身体会。</p>
         <a class="inkbutton" href="/docs/">翻阅笔记 <ArrowRight /></a>
       </div>
     </div>
@@ -31,8 +31,8 @@ const latest = [...articles].sort((a, b) => lastUpdate(b).localeCompare(lastUpda
       <NoteList :notes="latest" show-stage show-updates />
     </section>
     <aside class="paperaside">
-      <h2>修行主题</h2>
-      <a v-for="id in topicIds" :key="id" class="catlink" :href="filterURL('topic', id)">
+      <h2>笔记主题</h2>
+      <a v-for="id in publishedTopics" :key="id" class="catlink" :href="filterURL('topic', id)">
         <component :is="icons[id]" />
         <span>{{ topics[id] }}</span>
         <small>{{ articles.filter(a => a.topic === id).length }}</small>

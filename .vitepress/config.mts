@@ -1,13 +1,21 @@
+import { globSync } from 'node:fs'
+import { basename } from 'node:path'
 import { defineConfig } from 'vitepress'
 import { getSearchConfig } from './searchConfig.mts'
+import { sectionIds } from './sections'
+
+// A section index becomes public with its first note, including in the sitemap.
+const emptyIndexes = sectionIds
+  .filter(id => !globSync(`docs/${id}/**/*.md`).some(file => !['index.md', 'README.md'].includes(basename(file))))
+  .map(id => `docs/${id}/index.md`)
 
 export default defineConfig({
   lang: 'zh-CN',
   title: 'ZenByte',
-  description: '内在空间，收录日常念诵、经咒、专修与法会记录。',
+  description: '内在空间，记录学习、实践与修行的个人手记。',
   cleanUrls: true,
   metaChunk: true,
-  srcExclude: ['**/README.md', '.local/**', 'private/**', 'templates/**', 'tests/**', 'playwright-report/**', 'test-results/**'],
+  srcExclude: ['**/README.md', '.local/**', 'private/**', 'templates/**', 'tests/**', 'playwright-report/**', 'test-results/**', ...emptyIndexes],
   sitemap: { hostname: 'https://zenbyte.biz' },
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/img/enso.svg' }]],
   themeConfig: { search: getSearchConfig() },

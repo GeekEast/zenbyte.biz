@@ -2,8 +2,8 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { Search, Tags, Bookmark, X } from '@lucide/vue'
 import { useData, useRouter } from 'vitepress'
-import { sections, sectionIds, sectionURL, topics, topicIds, stageIds, stages, sectionOrder, type Section, type Article } from '../sections'
-import { articles, findArticles, useLibrary, lastUpdate } from './library'
+import { sections, sectionURL, topics, stageIds, stages, sectionOrder, type Section, type Article } from '../sections'
+import { articles, findArticles, publishedSections, publishedTopics, useLibrary, lastUpdate } from './library'
 import NoteList from './NoteList.vue'
 import StageMark from './StageMark.vue'
 import Comments from './Comments.vue'
@@ -17,8 +17,9 @@ const topic = ref('')
 const stage = ref('')
 const tag = ref('')
 const sort = ref('')
-const count = (id?: Section) => source.value.filter(a => !id || id === a.section).length
-const availableTopics = computed(() => topicIds.filter(id => id === topic.value ||
+const multipleSections = publishedSections.length > 1
+const count = (id: Section) => source.value.filter(a => id === a.section).length
+const availableTopics = computed(() => publishedTopics.filter(id => id === topic.value ||
   source.value.some(a => a.topic === id && (!category.value || a.section === category.value))))
 const group = computed(() => source.value.filter(a => (!category.value || a.section === category.value)
   && (!topic.value || a.topic === topic.value) && (!stage.value || a.stage === stage.value)))
@@ -43,8 +44,8 @@ const router = useRouter()
 function readQuery() {
   const q = new URLSearchParams(location.search)
   const section = q.get('section') as Section
-  category.value = props.section || (sectionIds.includes(section) ? section : '')
-  topic.value = topicIds.find(id => id === q.get('topic')) || ''
+  category.value = props.section || (publishedSections.includes(section) ? section : '')
+  topic.value = publishedTopics.find(id => id === q.get('topic')) || ''
   stage.value = stageIds.find(id => id === q.get('stage')) || ''
   tag.value = q.get('tag') || ''
   sort.value = q.get('sort') || ''
@@ -96,13 +97,13 @@ function search() {
       <summary>栏目介绍</summary>
       <Content class="vp-doc prose" />
     </details>
-    <nav class="categories" aria-label="按栏目浏览">
+    <nav v-if="!savedOnly || multipleSections" class="categories" aria-label="按栏目浏览">
       <a :href="savedOnly ? '/saved' : '/docs/'" :aria-current="!category ? 'page' : undefined">
-        全部 <small>{{ source.length }}</small>
+        全部笔记 <small v-if="multipleSections">{{ source.length }}</small>
       </a>
-      <a v-for="id in sectionIds" :key="id" :aria-current="category === id ? 'page' : undefined"
+      <a v-for="id in publishedSections" :key="id" :aria-current="category === id ? 'page' : undefined"
           :href="savedOnly ? '/saved?section=' + id : sectionURL(id)">
-        {{ sections[id] }} <small>{{ count(id) }}</small>
+        {{ !multipleSections && id === 'mantra' ? '功课次第' : sections[id] }} <small v-if="multipleSections">{{ count(id) }}</small>
       </a>
     </nav>
     <div class="listgrid">
@@ -127,7 +128,7 @@ function search() {
           </select>
         </div>
         <div class="gardenfilters">
-          <select v-if="availableTopics.length > 1 || topic" v-model="topic" aria-label="修行主题" @change="updateFilters(true)">
+          <select v-if="availableTopics.length > 1 || topic" v-model="topic" aria-label="笔记主题" @change="updateFilters(true)">
             <option value="">全部主题</option>
             <option v-for="id in availableTopics" :key="id" :value="id">{{ topics[id] }}</option>
           </select>
@@ -135,9 +136,9 @@ function search() {
             <option value="">全部阶段</option>
             <option v-for="id in stageIds" :key="id" :value="id">{{ stages[id].title }}</option>
           </select>
-          <select v-if="!section" v-model="category" aria-label="栏目" @change="topic = ''; updateFilters(true)">
+          <select v-if="!section && multipleSections" v-model="category" aria-label="栏目" @change="topic = ''; updateFilters(true)">
             <option value="">全部栏目</option>
-            <option v-for="id in sectionIds" :key="id" :value="id">{{ sections[id] }}</option>
+            <option v-for="id in publishedSections" :key="id" :value="id">{{ sections[id] }}</option>
           </select>
         </div>
         <NoteList v-if="visible.length" :notes="visible" show-stage :show-updates="sort === 'updated'" />
@@ -154,7 +155,7 @@ function search() {
       </section>
       <aside class="indices">
         <template v-if="availableTopics.length > 1 || topic">
-          <h2>修行主题</h2>
+          <h2>笔记主题</h2>
           <div class="chips">
             <button v-for="id in availableTopics" :key="id" :aria-pressed="topic === id"
               @click="topic = topic === id ? '' : id; updateFilters(true)">{{ topics[id] }}</button>
