@@ -45,7 +45,9 @@ test('every page is in the sitemap and linked from home', () => {
 })
 
 test('archive, sections and reader directories cover every article', () => {
-  assert(articles.length >= 74)
+  assert(articles.filter(url => url.startsWith('/docs/mantra/')).length >= 15)
+  assert(articles.includes('/docs/events/guru-rinpoche-empowerment'))
+  assert(articles.every(url => /^\/docs\/(mantra|events)\//.test(url)))
   const index = pages.get('/docs/')
   const all = index('.catalog a.title').toArray().map(el => index(el).attr('href'))
   assert.deepEqual(all.sort(), [...articles].sort())
@@ -65,17 +67,33 @@ test('archive, sections and reader directories cover every article', () => {
     assert.equal($('html').attr('lang'), index('.catalog ' + link).attr('lang'), path)
   }
   assert.equal(pages.get('/docs/mantra/0-counter')('html').attr('lang'), 'zh-CN')
-  assert.equal(pages.get('/docs/notes/python/string')('html').attr('lang'), 'en-US')
+  assert.equal(pages.get('/docs/mantra/1.3-lian-shi-qi-ju')('html').attr('lang'), 'zh-Hant')
   const mantra = pages.get('/docs/mantra/')
   const links = selector => mantra(selector).toArray().map(el => mantra(el).attr('href'))
   const counter = pages.get('/docs/mantra/0-counter')
   assert.deepEqual(counter('.sibling-links a').toArray().map(el => counter(el).attr('href')), links('.catalog a.title'))
 })
 
-test('media is local, optimized, and deferred', () => {
-  let videos = 0
+test('retired pages and media are absent from the built site', () => {
+  for (const path of pages.keys()) {
+    assert(!/^\/docs\/(badminton|bugs|life|notes)\//.test(path), path)
+    assert(!/^\/docs\/events\/(aws-summit-2024|build-self-healing-code|product-hunt-2024|scalable-custom-authorization|thoughtworks-radar)$/.test(path), path)
+  }
+  const featured = pages.get('/')('.entries .title')
+  assert(featured.length > 0)
+  assert(!files.some(f => /\.(mp4|gif)$/i.test(f)))
+})
+
+test('practice illustrations and recitation audio are preserved and deferred', () => {
+  let images = 0
+  let recordings = 0
   for (const [path, $] of pages) {
     let total = 0
+    $('main audio').each((_, el) => {
+      assert($(el).is('[controls][loop][preload=none]'), path)
+      assert($(el).find('source[type="audio/mpeg"][src$=".mp3"]').length, path)
+      recordings++
+    })
     $('main img[src], main video[src], main video[poster]').each((_, el) => {
       for (const attr of ['src', 'poster']) {
         const src = $(el).attr(attr)
@@ -87,15 +105,18 @@ test('media is local, optimized, and deferred', () => {
         total += statSync(file).size
         assert.match(src, /\.(webp|mp4)$/i, path)
         assert($(el).attr('width') && $(el).attr('height'), path)
-        if (el.name === 'img') assert.equal($(el).attr('loading'), 'lazy', path)
+        if (el.name === 'img') {
+          assert.equal($(el).attr('loading'), 'lazy', path)
+          images++
+        }
       }
       if (el.name === 'video') {
-        videos++
         assert.equal($(el).attr('preload'), 'none')
         assert($(el).is('[controls][poster][muted]'))
       }
     })
     assert(total < 10 * 1024 * 1024, path + ' exceeds the 10 MiB media budget')
   }
-  assert(videos >= 10)
+  assert(images >= 20)
+  assert(recordings >= 3)
 })

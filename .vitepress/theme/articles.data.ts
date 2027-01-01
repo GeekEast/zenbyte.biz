@@ -1,7 +1,7 @@
 import { createContentLoader } from 'vitepress'
 import { load } from 'cheerio'
-import { sectionIds, sectionTopic, stageIds, topicIds, type Article, type Section } from '../sections'
-import { featured, paths, seeds, topicOverrides } from '../garden'
+import { sectionIds, stageIds, topicIds, type Article, type Section } from '../sections'
+import { featured, paths, practiceTopic } from '../garden'
 
 declare const data: Article[]
 export { data }
@@ -15,15 +15,15 @@ export default createContentLoader('docs/**/*.md', {
   transform(pages): Article[] {
     const notes = pages.filter(p => !p.url.endsWith('/') && !p.url.endsWith('/README'))
     const urls = new Set(notes.map(p => p.url))
-    for (const url of [...featured, ...paths.flat(), ...seeds, ...Object.keys(topicOverrides)]) {
+    for (const url of [...featured, ...paths.flat()]) {
       if (!urls.has(url)) throw new Error('Unknown article in garden.ts: ' + url)
     }
 
     return notes.map(({ url, src, html, frontmatter: fm }): Article => {
       const title = fm.title || src?.match(/^#\s+(.+)$/m)?.[1]?.trim()
       const section = url.split('/')[2] as Section
-      const topic = fm.topic ?? topicOverrides[url] ?? sectionTopic[section]
-      const stage = fm.stage ?? (seeds.has(url) ? 'seed' : 'growing')
+      const topic = fm.topic ?? practiceTopic(section, fm.tags ?? [])
+      const stage = fm.stage ?? 'growing'
       if (!title || !fm.description || !fm.date || !fm.lang || !fm.tags?.length ||
           !sectionIds.includes(section) || !topicIds.includes(topic) || !stageIds.includes(stage))
         throw new Error('Invalid article metadata or heading in ' + url)
