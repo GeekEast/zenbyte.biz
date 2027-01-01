@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useEventListener, useStorage } from '@vueuse/core'
+import { useEventListener, useMounted, useStorage } from '@vueuse/core'
 
 const count = useStorage('zenbyte:counter', 0, undefined, {
   initOnMounted: true,
@@ -9,6 +9,8 @@ const count = useStorage('zenbyte:counter', 0, undefined, {
     write: value => String(value),
   },
 })
+// The static preview is visible before Vue attaches handlers and restores the count.
+const ready = useMounted()
 const confirming = ref(false)
 
 function change(by: number) {
@@ -30,11 +32,11 @@ useEventListener('keydown', event => {
 </script>
 
 <template>
-  <div class="counter">
-    <output aria-label="当前次数">{{ String(count).padStart(4, '0') }}</output>
+  <div class="counter" :aria-busy="!ready">
+    <output aria-label="当前次数">{{ ready ? String(count).padStart(4, '0') : '----' }}</output>
     <div class="steps">
-      <button type="button" aria-label="减一" :disabled="count <= 0" @click="change(-1)">−</button>
-      <button type="button" aria-label="加一" :disabled="count >= 9999" @click="change(1)">+</button>
+      <button type="button" aria-label="减一" :disabled="!ready || count <= 0" @click="change(-1)">−</button>
+      <button type="button" aria-label="加一" :disabled="!ready || count >= 9999" @click="change(1)">+</button>
     </div>
     <template v-if="confirming">
       <button type="button" @click="change(-count)">确认清零</button>

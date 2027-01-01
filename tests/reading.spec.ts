@@ -40,6 +40,28 @@ test('search in English and Chinese without third-party calls', async ({ page })
   await expect(page.locator('.counter output')).toHaveText('0000')
 })
 
+test('counter waits for its scripts and restores the saved count before the first click', async ({ page }) => {
+  let release!: () => void
+  const gate = new Promise<void>(resolve => { release = resolve })
+  await page.route('**/assets/*.js', async route => {
+    await gate
+    await route.fallback()
+  })
+  await page.goto('/docs/mantra/0-counter', { waitUntil: 'commit' })
+  const add = page.getByRole('button', { name: '加一' })
+  try {
+    await expect(add).toBeDisabled()
+    await expect(page.locator('.counter')).toHaveAttribute('aria-busy', 'true')
+    await page.evaluate(() => localStorage.setItem('zenbyte:counter', '41'))
+  } finally {
+    release()
+  }
+  await expect(add).toBeEnabled()
+  await expect(page.locator('.counter output')).toHaveText('0041')
+  await add.click()
+  await expect(page.locator('.counter output')).toHaveText('0042')
+})
+
 test('counter persists, respects bounds and leaves the search field alone', async ({ page }) => {
   await page.goto('/docs/mantra/0-counter')
   const out = page.locator('.counter output')
