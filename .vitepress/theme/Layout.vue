@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { provideInterface } from './interface'
+import { pageHeading } from '../pageTitles'
 import { useData } from 'vitepress'
 import { computed, onMounted, watchPostEffect } from 'vue'
 import SiteHeader from './SiteHeader.vue'
@@ -18,13 +19,8 @@ const current = computed(() => byURL.get('/' + page.value.relativePath.replace(/
 onMounted(() => {
   watchPostEffect(() => {
     document.documentElement.lang = current.value?.lang || ui.value.lang
-    const labels = ui.value
-    const section = frontmatter.value.section as keyof typeof labels.sections
-    const heading = page.value.isNotFound ? labels.missing
-      : mode.value === 'home' ? labels.name
-      : mode.value === 'archive' ? labels.sections[section] || labels.allNotes
-      : mode.value === 'saved' ? labels.saved
-      : mode.value === 'about' ? labels.aboutTitle : ''
+    const heading = page.value.isNotFound ? ui.value.missing
+      : pageHeading(ui.value, mode.value, frontmatter.value.section)
     document.title = heading ? heading + ' | ZenByte' : title.value
   })
 
