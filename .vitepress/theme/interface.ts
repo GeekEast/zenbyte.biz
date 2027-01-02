@@ -2,6 +2,7 @@ import { computed, provide } from 'vue'
 import { useStorage } from '@vueuse/core'
 import { dataSymbol, useData, type DefaultTheme } from 'vitepress'
 import { sections, topics, stages } from '../sections'
+import { defaultTitles } from '../pageTitles'
 
 const zh = {
   lang: 'zh-CN', sections, topics, stages,
@@ -33,8 +34,8 @@ const zh = {
 }
 
 const en = {
+  ...defaultTitles,
   lang: 'en',
-  sections: { mantra: 'Daily recitations', projects: 'Projects', tao: 'Taoist studies' },
   topics: {
     daily: 'Daily practice', recitation: 'Sutras and mantras', special: 'Focused practice',
     engineering: 'Project reviews', tao: 'Taoist studies',
@@ -44,11 +45,11 @@ const en = {
     growing: { title: 'Growing', description: 'A note in progress' },
     evergreen: { title: 'Evergreen', description: 'Reviewed by the author' },
   },
-  home: 'Home', allNotes: 'All notes', saved: 'Saved', about: 'About', aboutTitle: 'About ZenByte',
+  home: 'Home', about: 'About',
   mainNav: 'Main navigation', openMenu: 'Open menu', closeMenu: 'Close menu', skip: 'Skip to content', top: 'Back to top',
   switchLanguage: '切换到中文', otherLanguage: '中文',
   light: 'Light', dark: 'Dark', missing: 'Note not found', browseAll: 'Browse all notes',
-  name: 'Inner Space', tagline: 'Notes from study and practice.', browse: 'Browse notes', featured: 'Featured notes',
+  tagline: 'Notes from study and practice.', browse: 'Browse notes', featured: 'Featured notes',
   viewAll: 'View all', latest: 'Recently updated', topic: 'Topics', counter: 'Practice counter', resume: 'Continue reading',
   search: 'Search notes', introduction: 'About this section', bySection: 'Browse by section', sequence: 'Practice order',
   savedHelp: 'Saved notes and reading progress stay in this browser. Open a note and choose “Continue reading” to pick up where you left off.',
@@ -72,14 +73,14 @@ const en = {
 }
 
 function labels(lang: string) {
-  return lang === 'en' ? en : zh
+  return lang === 'zh-CN' ? zh : en
 }
 
 export function provideInterface() {
   const data = useData<DefaultTheme.Config>()
-  const preference = useStorage('zenbyte:language', 'zh-CN', undefined, { initOnMounted: true, writeDefaults: false })
-  const lang = computed(() => preference.value === 'en' ? 'en' : 'zh-CN')
-  const ui = computed(() => labels(lang.value))
+  const preference = useStorage('zenbyte:language', data.site.value.lang, undefined, { initOnMounted: true, writeDefaults: false })
+  const ui = computed(() => labels(preference.value))
+  const lang = computed(() => ui.value.lang)
 
   // Localize the search controls while keeping one index for the original notes.
   const theme = computed<DefaultTheme.Config>(() => {

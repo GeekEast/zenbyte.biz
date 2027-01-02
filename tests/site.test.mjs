@@ -13,6 +13,20 @@ const pages = new Map(files.filter(f => f.endsWith('.html') && f !== '404.html')
 ]))
 const articles = [...pages.keys()].filter(path => path.startsWith('/docs/') && !path.endsWith('/'))
 
+test('all pages render English controls before JavaScript loads', () => {
+  for (const [path, $] of pages) {
+    assert.equal($('.garden').attr('lang'), 'en', path)
+    assert.equal($('#main-nav a[href="/docs/"]').text(), 'All notes', path)
+    assert.equal($('.masthead .language').text().trim(), '中文', path)
+    if (!articles.includes(path)) {
+      assert.equal($('html').attr('lang'), 'en', path)
+      const heading = $('main h1').clone()
+      heading.find('.seal').remove()
+      assert.equal($('title').text(), heading.text().trim() + ' | ZenByte', path)
+    }
+  }
+})
+
 test('every page is in the sitemap and linked from home', () => {
   const sources = readdirSync('docs', { recursive: true })
     .map(path => path.replaceAll('\\', '/'))

@@ -2,6 +2,7 @@ import { globSync } from 'node:fs'
 import { basename } from 'node:path'
 import { defineConfig } from 'vitepress'
 import { getSearchConfig } from './searchConfig.mts'
+import { defaultTitles, pageHeading } from './pageTitles'
 import { sectionIds } from './sections'
 
 // A section index becomes public with its first note, including in the sitemap.
@@ -10,7 +11,7 @@ const emptyIndexes = sectionIds
   .map(id => `docs/${id}/index.md`)
 
 export default defineConfig({
-  lang: 'zh-CN',
+  lang: 'en',
   title: 'ZenByte',
   description: '内在空间，记录学习、实践与修行的个人手记。',
   cleanUrls: true,
@@ -25,6 +26,10 @@ export default defineConfig({
     image: { lazyLoading: true },
   },
   scrollOffset: 24,
+  transformPageData({ frontmatter }) {
+    const title = pageHeading(defaultTitles, frontmatter.layout, frontmatter.section)
+    if (title) return { title }
+  },
   transformHead({ pageData, title, description }) {
     if (pageData.isNotFound || pageData.relativePath === '404.md') return
     const path = pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
@@ -41,7 +46,7 @@ export default defineConfig({
   },
   transformHtml(html, _id, { pageData }) {
     const lang = pageData.frontmatter.lang
-    if (lang === 'en-US' || lang === 'zh-Hant')
-      return html.replace('<html lang="zh-CN"', '<html lang="' + lang + '"')
+    if (lang === 'zh-CN' || lang === 'zh-Hant' || lang === 'en-US')
+      return html.replace('<html lang="en"', '<html lang="' + lang + '"')
   },
 })

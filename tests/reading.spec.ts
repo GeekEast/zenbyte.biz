@@ -15,6 +15,7 @@ test.beforeEach(async ({ page, baseURL }) => {
 
 test('filter the archive, reload, and open a tagged note', async ({ page }) => {
   await page.goto('/docs/')
+  await page.getByRole('button', { name: '切换到中文' }).click()
   const rows = page.locator('.catalog li')
   await expect(rows).toHaveCount(countArticles('docs'))
   await page.locator('.categories a[href="/docs/mantra/"]').click()
@@ -30,6 +31,7 @@ test('filter the archive, reload, and open a tagged note', async ({ page }) => {
 
 test('local search finds practice notes and excludes the retired event', async ({ page }) => {
   await page.goto('/')
+  await page.getByRole('button', { name: '切换到中文' }).click()
   await page.locator('.DocSearch-Button').click()
   const input = page.locator('#localsearch-input')
   await input.fill('心经')
@@ -45,6 +47,8 @@ test('local search finds practice notes and excludes the retired event', async (
 
 test('switch interface language without changing notes, filters, links or bookmarks', async ({ page }) => {
   await page.goto('/docs/?topic=recitation')
+  await expect(page).toHaveTitle('All notes | ZenByte')
+  await page.getByRole('button', { name: '切换到中文' }).click()
   await expect(page.locator('.chips [aria-pressed=true]').first()).toHaveText('经咒诵读')
   const notes = page.locator('.catalog .entrybody .title, .catalog .entrybody p')
   const original = await notes.allTextContents()
@@ -73,9 +77,11 @@ test('switch interface language without changing notes, filters, links or bookma
   await expect(page.locator('.article-tools .save')).toHaveAttribute('aria-pressed', 'true')
 })
 
-test('English search finds Chinese originals and the counter survives language changes', async ({ page }) => {
+test('English is the default and search finds Chinese originals', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: 'Switch to English' }).click()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page.getByRole('button', { name: '切换到中文' })).toBeEnabled()
+  expect(await page.evaluate(() => localStorage.getItem('zenbyte:language'))).toBeNull()
   await expect(page.locator('.landscape h1')).toContainText('Inner Space')
   await page.getByRole('button', { name: 'Search notes' }).click()
   const input = page.getByPlaceholder('Search notes')
@@ -89,12 +95,15 @@ test('English search finds Chinese originals and the counter survives language c
   await expect(page.getByRole('button', { name: '加一' })).toBeVisible()
   await expect(page.locator('.counter output')).toHaveText('0001')
   await expect(page.locator('.paper h1')).toContainText('功课计数')
+  await page.reload()
+  await expect(page.getByRole('button', { name: '加一' })).toBeEnabled()
+  await expect(page.locator('.counter output')).toHaveText('0001')
 })
 
 test('the language control stays visible on narrow screens and across pages', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 })
   await page.goto('/')
-  await page.getByRole('button', { name: 'Switch to English' }).click()
+  await expect(page.getByRole('button', { name: '切换到中文' })).toBeInViewport()
   await page.getByRole('button', { name: 'Open menu' }).click()
   await page.locator('#main-nav').getByText('Saved').click()
   await expect(page.locator('main h1')).toHaveText('Saved')
@@ -115,7 +124,7 @@ test('counter waits for its scripts and restores the saved count before the firs
     await route.fallback()
   })
   await page.goto('/docs/mantra/0-counter', { waitUntil: 'commit' })
-  const add = page.getByRole('button', { name: '加一' })
+  const add = page.getByRole('button', { name: 'Add one' })
   try {
     await expect(add).toBeDisabled()
     await expect(page.locator('.counter')).toHaveAttribute('aria-busy', 'true')
@@ -131,6 +140,7 @@ test('counter waits for its scripts and restores the saved count before the firs
 
 test('counter persists, respects bounds and leaves the search field alone', async ({ page }) => {
   await page.goto('/docs/mantra/0-counter')
+  await page.getByRole('button', { name: '切换到中文' }).click()
   const out = page.locator('.counter output')
   await page.getByRole('button', { name: '加一' }).click()
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN')
@@ -156,6 +166,7 @@ test('counter persists, respects bounds and leaves the search field alone', asyn
 
 test('save a note, resume a reading position and remove it', async ({ page }) => {
   await page.goto('/docs/mantra/2.2-xin-jing-hui-zhe')
+  await page.getByRole('button', { name: '切换到中文' }).click()
   await page.locator('.article-tools .save').click()
   await expect(page.locator('.article-tools .save')).toHaveAttribute('aria-pressed', 'true')
   await page.evaluate(() => window.scrollTo(0, 760))
@@ -178,15 +189,15 @@ test('section navigation and touch controls at phone width', async ({ browser, b
     await page.goto(path)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path).toBeTruthy()
   }
-  await page.getByRole('button', { name: '加一' }).tap()
+  await page.getByRole('button', { name: 'Add one' }).tap()
   await expect(page.locator('.counter output')).toHaveText('0001')
-  await page.getByRole('button', { name: '栏目目录' }).tap()
+  await page.getByRole('button', { name: 'Section contents' }).tap()
   await expect(page.locator('.sibling-links')).toBeVisible()
   await page.locator('.sibling-links a[href$="/3-leng-yan-zhou"]').tap()
   await expect(page.locator('main h1')).toContainText('楞严咒')
-  await page.getByRole('button', { name: '打开导航' }).tap()
+  await page.getByRole('button', { name: 'Open menu' }).tap()
   await page.locator('#main-nav a[href="/docs/"]').tap()
-  await page.getByRole('combobox', { name: '笔记主题' }).selectOption('recitation')
+  await page.getByRole('combobox', { name: 'Topics' }).selectOption('recitation')
   await expect(page.locator('.catalog a.title')).toContainText([/大悲咒/, /心经/, /楞严咒/])
   await page.close()
 })
@@ -202,6 +213,7 @@ test('recitation images load and the original audio source remains available', a
 
 test('garden filters survive refresh and navigation through the same archive URL', async ({ page }) => {
   await page.goto('/')
+  await page.getByRole('button', { name: '切换到中文' }).click()
   const topic = page.locator('.paperaside a[href$="topic=recitation"]')
   const count = Number(await topic.locator('small').textContent())
   await topic.click()
@@ -227,6 +239,7 @@ test('garden filters survive refresh and navigation through the same archive URL
 test('read, enlarge an illustration, share a stable link and follow a reading path', async ({ page }) => {
   const path = '/docs/mantra/2.1-da-bei-zhou'
   await page.goto(path)
+  await page.getByRole('button', { name: '切换到中文' }).click()
   await page.getByRole('button', { name: '分享文章' }).click()
   await expect(page.getByRole('textbox', { name: '文章链接' })).toHaveValue('https://zenbyte.biz' + path)
   await page.keyboard.press('Escape')
@@ -259,7 +272,7 @@ test('direct article visits read existing local bookmarks and progress', async (
   }, path)
   await page.goto(path)
   await expect(page.locator('.article-tools .save')).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.getByRole('button', { name: '继续阅读 41%' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Continue reading 41%' })).toBeVisible()
   await page.goto('/')
   await expect(page.locator('.paperaside .recent')).toContainText('心经')
   await page.goto('/saved')
