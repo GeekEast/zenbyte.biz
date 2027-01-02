@@ -47,19 +47,18 @@ onMounted(() => {
         <a class="inkbutton" href="/docs/">{{ ui.browseAll }}</a>
       </div>
       <Home v-else-if="mode === 'home'" />
-      <Catalog v-else-if="mode === 'archive' || mode === 'saved'"
-        :section="frontmatter.section" :saved-only="mode === 'saved'" />
+      <Catalog v-else-if="mode === 'archive'" :section="frontmatter.section" />
       <Reader v-else-if="current" :note="current" />
       <div v-else class="outer archive">
         <div class="listhead"><h1>{{ mode === 'about' ? ui.aboutTitle : page.title }}</h1></div>
-        <Content class="vp-doc prose about" :lang="frontmatter.lang || 'zh-CN'" />
+        <Content class="vp-doc prose about" :lang="mode === 'about' ? ui.lang : frontmatter.lang || 'zh-CN'" />
       </div>
     </main>
     <footer class="outer end">
       <a class="brand" href="/">ZenByte</a>
       <span>© 2024–{{ new Date().getFullYear() }}</span>
       <a href="https://github.com/GeekEast">GitHub</a>
-      <a href="https://www.linkedin.com/in/geekeast/">LinkedIn</a>
+      <a href="mailto:james.hobby.tan@gmail.com">{{ ui.email }}</a>
       <button class="inline" @click="isDark = !isDark">
         <Sun v-if="isDark" /><Moon v-else />{{ isDark ? ui.light : ui.dark }}
       </button>

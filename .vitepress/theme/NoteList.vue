@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { useUI } from './interface'
 import { sectionURL, type Article } from '../sections'
-import Bookmark from './Bookmark.vue'
 import { useLibrary, lastUpdate } from './library'
 import StageMark from './StageMark.vue'
 
@@ -25,7 +24,6 @@ const { progress } = useLibrary()
         <a class="title" :href="note.url" :lang="note.lang">{{ note.title }}</a>
         <p :lang="note.lang">{{ note.description }}</p>
       </div>
-      <Bookmark :note="note" />
     </li>
   </ul>
 </template>

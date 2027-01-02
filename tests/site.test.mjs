@@ -94,10 +94,29 @@ test('archive, sections and reader directories cover every article', () => {
   assert.equal(pages.get('/docs/mantra/1.3-lian-shi-qi-ju')('html').attr('lang'), 'zh-Hant')
 })
 
+test('the brand links home and navigation and contact links are consistent', () => {
+  assert(!pages.has('/saved'))
+  const home = pages.get('/')
+  assert.equal(home('.grouphead').length, 1)
+  assert.equal(home('.grouphead h2').text(), 'Recent updates')
+  assert.equal(home('.grouphead a').attr('href'), '/docs/?sort=updated')
+  assert.equal(home('.entries .title').length, 3)
+  assert.equal(home('.seal').text(), 'Notes')
+  for (const [path, $] of pages) {
+    const icon = $('link[rel=icon]').attr('href')
+    assert(icon && existsSync(join(dist, icon)), path)
+    assert.equal($('.masthead .brand').attr('href'), '/', path)
+    assert.equal($('.masthead .brand img').attr('src'), icon, path)
+    assert.deepEqual($('#main-nav a').toArray().map(el => $(el).attr('href')), ['/docs/', '/about'], path)
+    assert.equal($('a[href*="linkedin.com"], a[href^="/saved"], button.save').length, 0, path)
+    assert.equal($('footer a[href^="mailto:"]').text(), 'Email', path)
+    assert.equal($('footer a[href="https://github.com/GeekEast"]').length, 1, path)
+  }
+  assert.equal(pages.get('/about')('main a[href^="mailto:"], main a[href*="github.com"]').length, 0)
+})
+
 test('the retired gathering and its poster are absent from the built site', () => {
   assert(!pages.has('/docs/events/guru-rinpoche-empowerment'))
-  const featured = pages.get('/')('.entries .title')
-  assert(featured.length > 0)
   assert(!files.some(f => f.includes('2024-10-21-22-49-23')))
 })
 
