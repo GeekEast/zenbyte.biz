@@ -16,7 +16,7 @@ const articles = [...pages.keys()].filter(path => path.startsWith('/docs/') && !
 test('all pages render English controls before JavaScript loads', () => {
   for (const [path, $] of pages) {
     assert.equal($('.garden').attr('lang'), 'en', path)
-    assert.equal($('#main-nav a[href="/docs/"]').text(), 'All notes', path)
+    assert.equal($('#main-nav a[href="/docs/"]').text(), 'Notes', path)
     assert.equal($('.masthead .language').text().trim(), '中文', path)
     if (!articles.includes(path)) {
       assert.equal($('html').attr('lang'), 'en', path)

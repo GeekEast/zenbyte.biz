@@ -122,6 +122,40 @@ test('About switches languages in place and keeps the same destinations', async 
   await expect(page.locator('.landscape h1')).toContainText('Inner Space')
 })
 
+test('dark is the default even on a light system and the footer choice persists', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.goto('/')
+  const root = page.locator('html')
+  await expect(root).toHaveClass(/dark/)
+  await page.getByRole('button', { name: 'Light', exact: true }).click()
+  await expect(root).not.toHaveClass(/dark/)
+  await page.reload()
+  await expect(page.locator('.language')).toBeEnabled()
+  await expect(root).not.toHaveClass(/dark/)
+  await page.locator('#main-nav a[href="/about"]').click()
+  await expect(page.locator('main h1')).toHaveText('About ZenByte')
+  await expect(root).not.toHaveClass(/dark/)
+})
+
+for (const preference of ['auto', 'light', 'dark']) {
+  test(`returning visitors with a stored ${preference} theme`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: preference === 'light' ? 'dark' : 'light' })
+    const errors: string[] = []
+    page.on('console', message => {
+      if (message.type() === 'error' && message.text().includes('Hydration')) errors.push(message.text())
+    })
+    await page.addInitScript(value => {
+      if (self === top) localStorage.setItem('vitepress-theme-appearance', value)
+    }, preference)
+    await page.goto('/docs/mantra/2.2-xin-jing-hui-zhe')
+    await expect(page.locator('.language')).toBeEnabled()
+    const action = preference === 'light' ? 'Dark' : 'Light'
+    await expect(page.locator('footer button')).toHaveText(action)
+    await expect(page.locator('.article-tools .mode')).toHaveAccessibleName(action + ' mode')
+    expect(errors).toEqual([])
+  })
+}
+
 test('English is the default and search finds Chinese originals', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
@@ -150,7 +184,7 @@ test('the language control stays visible on narrow screens and across pages', as
   await page.goto('/')
   await expect(page.getByRole('button', { name: '切换到中文' })).toBeInViewport()
   await page.getByRole('button', { name: 'Open menu' }).click()
-  await expect(page.locator('#main-nav a')).toHaveText(['All notes', 'About'])
+  await expect(page.locator('#main-nav a')).toHaveText(['Notes', 'About'])
   await page.locator('#main-nav').getByText('About').click()
   await expect(page.locator('main h1')).toHaveText('About ZenByte')
   await expect(page.locator('.prose')).toContainText('my digital garden')
@@ -289,6 +323,8 @@ test('read, enlarge an illustration, share a stable link and follow a reading pa
   await expect.poll(size).toBe(standard + 2)
   await page.reload()
   await expect.poll(size).toBe(standard + 2)
+  await page.getByRole('button', { name: '浅色阅读' }).click()
+  await expect(page.locator('html')).not.toHaveClass(/dark/)
   await page.getByRole('button', { name: '深色阅读' }).click()
   await expect(page.locator('html')).toHaveClass(/dark/)
   await page.locator('.toc .directory').click()
