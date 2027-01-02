@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useUI } from './interface'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
-import { Search, Tags, X } from '@lucide/vue'
+import { Tags, X } from '@lucide/vue'
 import { useData, useRouter } from 'vitepress'
 import { sectionURL, stageIds, sectionOrder, type Section, type Article } from '../sections'
 import { articles, publishedSections, publishedTopics, lastUpdate } from './library'
@@ -79,18 +79,12 @@ function clear() {
   tag.value = topic.value = stage.value = sort.value = ''
   updateFilters()
 }
-function search() {
-  document.querySelector<HTMLButtonElement>('.masthead .DocSearch-Button')?.click()
-}
 </script>
 
 <template>
   <div class="archive outer">
     <div class="listhead">
       <h1>{{ section ? ui.sections[section] : ui.allNotes }}</h1>
-      <button class="searchbtn inline" @click="search">
-        <Search />{{ ui.search }}<kbd>Ctrl K</kbd>
-      </button>
     </div>
     <details v-if="frontmatter.intro" class="intro">
       <summary>{{ ui.introduction }}</summary>

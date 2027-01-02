@@ -29,6 +29,25 @@ test('filter the archive, reload, and open a tagged note', async ({ page }) => {
   await expect(page.getByRole('combobox', { name: '标签' })).toHaveValue('日常功课')
 })
 
+test('the archive uses one header search with keyboard and mobile access', async ({ page }) => {
+  await page.goto('/docs/')
+  const search = page.getByRole('button', { name: 'Search notes' })
+  await expect(search).toHaveCount(1)
+  await expect(page.locator('.masthead .language')).toBeEnabled()
+  await page.keyboard.press('Control+k')
+  const input = page.locator('#localsearch-input')
+  await input.fill('心经')
+  await expect(page.locator('.result').first()).toContainText('心经')
+  await page.keyboard.press('Escape')
+  await expect(input).not.toBeVisible()
+
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.goto('/docs/mantra/')
+  await expect(search).toBeInViewport()
+  await search.click()
+  await expect(input).toBeVisible()
+})
+
 test('local search finds practice notes and excludes the retired event', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: '切换到中文' }).click()

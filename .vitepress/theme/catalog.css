@@ -1,13 +1,11 @@
 .archive { padding-top: 58px; }
-.listhead { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 24px 0 35px; }
+.listhead { position: relative; padding: 24px 0 35px; }
 .listhead::before {
   content: ""; position: absolute; z-index: -1; inset: -45px 9% -12px 31%;
   background: url(/img/ink.webp) right 44%/100% auto; opacity: .4;
   mask-image: radial-gradient(ellipse 52% 58% at 57% 50%,black 3%,transparent 95%);
 }
 .listhead h1 { font-size: clamp(38px,3.7vw,63px); font-weight: 680; letter-spacing: -.035em; }
-.searchbtn { background: var(--bg); padding: 11px 15px; border: 1px solid var(--border); border-radius: 9px; gap: 12px; font-size: 14px; color: var(--soft); }
-.searchbtn kbd { margin-left: 45px; font: 600 11px/1.8 var(--sans); border: 1px solid var(--border); padding: 0 6px; border-radius: 5px; }
 .intro summary { color: var(--soft); font-size: 15px; }
 .about, .intro .prose { max-width: 740px; }
 .about summary { color: var(--key); font: 15px/2 var(--sans); }
@@ -51,7 +49,6 @@
 @media (max-width: 767px) {
   .archive { padding-top: 18px; }
   .listhead h1 { font-size: 32px; }
-  .listhead .searchbtn { display: none; }
   .listhead { padding: 15px 0; }
   .listhead::before { inset: -20px 0 -20px 25%; background-size: cover; background-position: 80% 50%; }
   .categories { margin-top: 14px; gap: 20px; scrollbar-width: none; }
