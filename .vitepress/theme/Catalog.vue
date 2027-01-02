@@ -1,29 +1,27 @@
 <script setup lang="ts">
 import { useUI } from './interface'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
-import { Search, Tags, Bookmark, X } from '@lucide/vue'
+import { Search, Tags, X } from '@lucide/vue'
 import { useData, useRouter } from 'vitepress'
 import { sectionURL, stageIds, sectionOrder, type Section, type Article } from '../sections'
-import { articles, findArticles, publishedSections, publishedTopics, useLibrary, lastUpdate } from './library'
+import { articles, publishedSections, publishedTopics, lastUpdate } from './library'
 import NoteList from './NoteList.vue'
 import StageMark from './StageMark.vue'
 import Comments from './Comments.vue'
 
 const ui = useUI()
-const props = defineProps<{ section?: Section; savedOnly?: boolean }>()
+const props = defineProps<{ section?: Section }>()
 const { frontmatter } = useData()
-const { saved } = useLibrary()
-const source = computed(() => props.savedOnly ? findArticles(saved.value) : articles)
 const category = ref<Section | ''>(props.section || '')
 const topic = ref('')
 const stage = ref('')
 const tag = ref('')
 const sort = ref('')
 const multipleSections = publishedSections.length > 1
-const count = (id: Section) => source.value.filter(a => id === a.section).length
+const count = (id: Section) => articles.filter(a => id === a.section).length
 const availableTopics = computed(() => publishedTopics.filter(id => id === topic.value ||
-  source.value.some(a => a.topic === id && (!category.value || a.section === category.value))))
-const group = computed(() => source.value.filter(a => (!category.value || a.section === category.value)
+  articles.some(a => a.topic === id && (!category.value || a.section === category.value))))
+const group = computed(() => articles.filter(a => (!category.value || a.section === category.value)
   && (!topic.value || a.topic === topic.value) && (!stage.value || a.stage === stage.value)))
 const tags = computed(() => {
   const frequency = new Map<string, number>()
@@ -89,22 +87,21 @@ function search() {
 <template>
   <div class="archive outer">
     <div class="listhead">
-      <h1>{{ savedOnly ? ui.saved : section ? ui.sections[section] : ui.allNotes }}</h1>
-      <button v-if="!savedOnly" class="searchbtn inline" @click="search">
+      <h1>{{ section ? ui.sections[section] : ui.allNotes }}</h1>
+      <button class="searchbtn inline" @click="search">
         <Search />{{ ui.search }}<kbd>Ctrl K</kbd>
       </button>
     </div>
-    <p v-if="savedOnly" class="lead">{{ ui.savedHelp }}</p>
     <details v-if="frontmatter.intro" class="intro">
       <summary>{{ ui.introduction }}</summary>
       <Content class="vp-doc prose" :lang="frontmatter.lang || 'zh-CN'" />
     </details>
-    <nav v-if="!savedOnly || multipleSections" class="categories" :aria-label="ui.bySection">
-      <a :href="savedOnly ? '/saved' : '/docs/'" :aria-current="!category ? 'page' : undefined">
-        {{ ui.allNotes }} <small v-if="multipleSections">{{ source.length }}</small>
+    <nav class="categories" :aria-label="ui.bySection">
+      <a href="/docs/" :aria-current="!category ? 'page' : undefined">
+        {{ ui.allNotes }} <small v-if="multipleSections">{{ articles.length }}</small>
       </a>
       <a v-for="id in publishedSections" :key="id" :aria-current="category === id ? 'page' : undefined"
-          :href="savedOnly ? '/saved?section=' + id : sectionURL(id)">
+          :href="sectionURL(id)">
         {{ !multipleSections && id === 'mantra' ? ui.sequence : ui.sections[id] }} <small v-if="multipleSections">{{ count(id) }}</small>
       </a>
     </nav>
@@ -122,8 +119,8 @@ function search() {
             </select>
           </label>
           <select v-model="sort" :aria-label="ui.sort" @change="updateFilters()">
-            <option value="">{{ category === 'mantra' ? ui.practiceOrder : savedOnly ? ui.recentlySaved : ui.newest }}</option>
-            <option v-if="category === 'mantra' || savedOnly" value="new">{{ ui.newest }}</option>
+            <option value="">{{ category === 'mantra' ? ui.practiceOrder : ui.newest }}</option>
+            <option v-if="category === 'mantra'" value="new">{{ ui.newest }}</option>
             <option value="old">{{ ui.oldest }}</option>
             <option value="updated">{{ ui.latest }}</option>
             <option value="title">{{ ui.byTitle }}</option>
@@ -144,16 +141,12 @@ function search() {
           </select>
         </div>
         <NoteList v-if="visible.length" :notes="visible" show-stage :show-updates="sort === 'updated'" />
-        <div v-else-if="savedOnly && !source.length" class="empty">
-          <Bookmark /><p>{{ ui.noSaved }}</p>
-          <a href="/docs/">{{ ui.browseAll }}</a>
-        </div>
         <div v-else class="empty">
           <p>{{ stage === 'evergreen' ? ui.noEvergreen : ui.noMatches }}</p>
           <button v-if="active" @click="clear">{{ ui.clear }}</button>
           <a v-else href="/docs/">{{ ui.browseAll }}</a>
         </div>
-        <div v-if="!savedOnly" class="catalog-comments"><Comments /></div>
+        <div class="catalog-comments"><Comments /></div>
       </section>
       <aside class="indices">
         <template v-if="availableTopics.length > 1 || topic">

@@ -18,7 +18,7 @@ export default defineConfig({
   metaChunk: true,
   srcExclude: ['**/README.md', '.local/**', 'private/**', 'templates/**', 'tests/**', 'playwright-report/**', 'test-results/**', ...emptyIndexes],
   sitemap: { hostname: 'https://zenbyte.biz' },
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/img/enso.svg' }]],
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/img/zenbyte.svg' }]],
   themeConfig: { search: getSearchConfig() },
   markdown: {
     theme: 'vesper',

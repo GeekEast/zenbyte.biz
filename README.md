@@ -1,6 +1,6 @@
 # ZenByte
 
-ZenByte 是一座记录学习、实践与修行的数字花园。首页是 `index.md`，全部笔记在 `docs/index.md`，收藏在 `saved.md`，网站介绍和联系方式在 `about.md`。
+ZenByte 是一座记录学习、实践与修行的数字花园。首页是 `index.md`，全部笔记在 `docs/index.md`，中英文网站介绍在 `about.md`，联系方式在全站页脚。
 
 每个栏目保留一份 `index.md`。加入第一篇笔记后，下次构建会自动发布该栏目并更新导航、搜索和站点地图。空栏目不会发布。
 
@@ -16,7 +16,7 @@ ZenByte 是一座记录学习、实践与修行的数字花园。首页是 `inde
 
 1. 将[通用笔记模板](templates/note.md)或上面的专用模板复制到本地的 `private/` 里，填好日期、标题、描述和标签。
 2. 发布前核对事实、日期、引用和隐私。将整理好的 Markdown 放进 `docs/` 对应栏目，保留一个一级标题。根目录的 `private/` 已排除在 Git 和站点构建之外。放进 `docs/` 的文章会公开，包括萌芽阶段的文章。
-3. 保持文件名和目录稳定，避免破坏分享网址、评论、收藏和阅读进度。新认识写在原文后，注明日期，在 `updates` 里写一句变更摘要。首页的「最近更新」按最新补记或原始日期排序。
+3. 保持文件名和目录稳定，避免破坏分享网址、评论和阅读进度。新认识写在原文后，注明日期，在 `updates` 里写一句变更摘要。首页的「最近更新」按最新补记或原始日期排序。
 
 | 可选字段 | 用法 |
 | --- | --- |
@@ -25,7 +25,7 @@ ZenByte 是一座记录学习、实践与修行的数字花园。首页是 `inde
 | `related` | 填站内文章路径列表，如 `['/docs/mantra/2.2-xin-jing-hui-zhe']`。正文里的站内 Markdown 链接也会自动生成反向链接。 |
 | `updates` | 填由 `date` 和 `note` 组成的列表，格式见模板。内容会呈现在文末的「成长记录」中。 |
 
-[花园编排](.vitepress/garden.ts) 维护精选笔记、主题归类及延伸阅读顺序。正文与元数据里的明确关联、人工编排的延伸阅读和同标签推荐分别呈现。直接修改文章的 `topic` 或 `stage` 会覆盖默认编排。
+[花园编排](.vitepress/garden.ts) 维护主题归类及延伸阅读顺序。正文与元数据里的明确关联、人工编排的延伸阅读和同标签推荐分别呈现。直接修改文章的 `topic` 或 `stage` 会覆盖默认编排。
 
 ## Development
 
@@ -44,7 +44,7 @@ pnpm test:e2e
 pnpm preview
 ```
 
-`pnpm test` runs Vue type checks, creates `.vitepress/dist`, then verifies the generated links, section indexes, sidebar order, metadata and media. The browser suite serves that build on localhost, blocks third-party requests, and exercises search, filters, saved notes, reading position, the counter and mobile navigation.
+`pnpm test` runs Vue type checks, creates `.vitepress/dist`, then verifies the generated links, section indexes, sidebar order, metadata and media. The browser suite serves that build on localhost, blocks third-party requests, and exercises search, filters, language switching, reading position, the counter and mobile navigation.
 
 ## Writing a note
 
@@ -65,7 +65,7 @@ description: "念诵次第与个人体会。"
 - Use `en-US`, `zh-CN` or `zh-Hant` for the main language. Add a numeric `order` for a Mantra entry to keep the practice sequence intact.
 - A single VitePress content loader builds the archive, section lists, reading directories and backlinks. Index pages are excluded from the article list. Full-text search runs locally in the browser.
 - Keep media next to its article in `img/`. Prefer WebP with intrinsic width and height and `loading="lazy"`. Audio players use controls and `preload="none"`. Keep article media below 10 MiB. Original PNGs remain available for editing and are excluded from the built site unless linked.
-- Bookmarks, recent visits, reading percentages, font size and the counter use local storage for the current browser profile and origin. Choose **继续阅读** on a partially read note to restore progress. Arrow keys, brackets and numeric keypad plus/minus operate the counter.
+- Recent visits, reading percentages, font size and the counter use local storage for the current browser profile and origin. Choose **继续阅读** on a partially read note to restore progress. Arrow keys, brackets and numeric keypad plus/minus operate the counter.
 
 ## Publishing
 

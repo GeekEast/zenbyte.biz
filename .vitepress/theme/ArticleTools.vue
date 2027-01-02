@@ -5,7 +5,6 @@ import { ChevronRight, Copy, Link2, List, Moon, Share2, Sun, Type, X } from '@lu
 import { useData } from 'vitepress'
 import { sectionURL, type Article } from '../sections'
 import { useLibrary } from './library'
-import Bookmark from './Bookmark.vue'
 
 const ui = useUI()
 const props = defineProps<{ note: Article }>()
@@ -35,7 +34,6 @@ async function copy(text: string) {
     </nav>
     <div class="readtools inline">
       <button class="iconbtn directory" :title="ui.directory" :aria-label="ui.directory" @click="$emit('directory')"><List /></button>
-      <Bookmark :note="note" />
       <button class="iconbtn" :title="ui.share" :aria-label="ui.share" @click="message = ''; share?.showModal()"><Share2 /></button>
       <button class="iconbtn" :title="fontLabel" :aria-label="fontLabel" @click="size = (size + 1) % 3"><Type /></button>
       <button class="iconbtn mode" :title="isDark ? ui.lightMode : ui.darkMode" :aria-label="isDark ? ui.lightMode : ui.darkMode"

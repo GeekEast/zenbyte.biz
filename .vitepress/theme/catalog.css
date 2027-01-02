@@ -8,7 +8,7 @@
 .listhead h1 { font-size: clamp(38px,3.7vw,63px); font-weight: 680; letter-spacing: -.035em; }
 .searchbtn { background: var(--bg); padding: 11px 15px; border: 1px solid var(--border); border-radius: 9px; gap: 12px; font-size: 14px; color: var(--soft); }
 .searchbtn kbd { margin-left: 45px; font: 600 11px/1.8 var(--sans); border: 1px solid var(--border); padding: 0 6px; border-radius: 5px; }
-.lead, .intro summary { color: var(--soft); font-size: 15px; }
+.intro summary { color: var(--soft); font-size: 15px; }
 .about, .intro .prose { max-width: 740px; }
 .about summary { color: var(--key); font: 15px/2 var(--sans); }
 .categories {

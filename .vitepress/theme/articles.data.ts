@@ -1,7 +1,7 @@
 import { createContentLoader } from 'vitepress'
 import { load } from 'cheerio'
 import { sectionIds, stageIds, topicIds, type Article, type Section } from '../sections'
-import { defaultTopic, featured, paths } from '../garden'
+import { defaultTopic, paths } from '../garden'
 
 declare const data: Article[]
 export { data }
@@ -15,7 +15,7 @@ export default createContentLoader('docs/**/*.md', {
   transform(pages): Article[] {
     const notes = pages.filter(p => !p.url.endsWith('/') && !p.url.endsWith('/README'))
     const urls = new Set(notes.map(p => p.url))
-    for (const url of [...featured, ...paths.flat()]) {
+    for (const url of paths.flat()) {
       if (!urls.has(url)) throw new Error('Unknown article in garden.ts: ' + url)
     }
 
