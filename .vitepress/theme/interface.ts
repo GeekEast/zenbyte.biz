@@ -1,5 +1,5 @@
 import { computed, provide } from 'vue'
-import { useStorage } from '@vueuse/core'
+import { useMounted, useStorage } from '@vueuse/core'
 import { dataSymbol, useData, type DefaultTheme } from 'vitepress'
 import { sections, topics, stages } from '../sections'
 import { defaultTitles } from '../pageTitles'
@@ -7,7 +7,7 @@ import { defaultTitles } from '../pageTitles'
 const zh = {
   lang: 'zh-CN', sections, topics, stages,
   home: '首页', allNotes: '全部笔记', about: '关于', aboutTitle: '关于 ZenByte', email: '邮箱',
-  mainNav: '主导航', openMenu: '打开导航', closeMenu: '关闭导航', skip: '跳到正文', top: '回到顶部',
+  mainNav: '主导航', navNotes: '全部笔记', openMenu: '打开导航', closeMenu: '关闭导航', skip: '跳到正文', top: '回到顶部',
   switchLanguage: 'Switch to English', otherLanguage: 'English',
   light: '浅色', dark: '深色', missing: '找不到这篇笔记', browseAll: '翻阅全部笔记',
   name: '内在空间', seal: '拾记', tagline: '记下所学与亲身体会。', browse: '翻阅笔记',
@@ -44,7 +44,7 @@ const en = {
     evergreen: { title: 'Evergreen', description: 'Reviewed by the author' },
   },
   home: 'Home', about: 'About', email: 'Email',
-  mainNav: 'Main navigation', openMenu: 'Open menu', closeMenu: 'Close menu', skip: 'Skip to content', top: 'Back to top',
+  mainNav: 'Main navigation', navNotes: 'Notes', openMenu: 'Open menu', closeMenu: 'Close menu', skip: 'Skip to content', top: 'Back to top',
   switchLanguage: '切换到中文', otherLanguage: '中文',
   light: 'Light', dark: 'Dark', missing: 'Note not found', browseAll: 'Browse all notes',
   seal: 'Notes', tagline: 'Notes from study and practice.', browse: 'Browse notes',
@@ -78,6 +78,14 @@ export function provideInterface() {
   const ui = computed(() => labels(preference.value))
   const lang = computed(() => ui.value.lang)
 
+  // The page already has its saved color before paint. Hydrate the controls
+  // with the server's default icon and label before showing the saved choice.
+  const mounted = useMounted()
+  const isDark = computed({
+    get: () => mounted.value ? data.isDark.value : data.site.value.appearance === 'dark',
+    set: value => { data.isDark.value = value },
+  })
+
   // Localize the search controls while keeping one index for the original notes.
   const theme = computed<DefaultTheme.Config>(() => {
     const config = data.theme.value
@@ -86,12 +94,12 @@ export function provideInterface() {
     const translations = { button: { buttonText: en.search, buttonAriaLabel: en.search } }
     return { ...config, search: { ...search, options: { ...search.options, translations } } }
   })
-  provide(dataSymbol, { ...data, lang, theme })
+  provide(dataSymbol, { ...data, lang, theme, isDark })
 
   function switchLanguage() {
     preference.value = lang.value === 'en' ? 'zh-CN' : 'en'
   }
-  return { ui, switchLanguage }
+  return { ui, switchLanguage, isDark }
 }
 
 export function useUI() {

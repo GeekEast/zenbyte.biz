@@ -30,7 +30,7 @@ onKeyStroke('Escape', () => {
       <span>ZenByte</span>
     </a>
     <nav id="main-nav" :aria-label="ui.mainNav" :class="{ open: menu }">
-      <a href="/docs/" :aria-current="frontmatter.layout === 'archive' ? 'page' : undefined" @click="menu = false">{{ ui.allNotes }}</a>
+      <a href="/docs/" :aria-current="frontmatter.layout === 'archive' ? 'page' : undefined" @click="menu = false">{{ ui.navNotes }}</a>
       <a href="/about" :aria-current="frontmatter.layout === 'about' ? 'page' : undefined" @click="menu = false">{{ ui.about }}</a>
     </nav>
     <div class="header-actions">

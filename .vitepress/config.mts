@@ -12,13 +12,26 @@ const emptyIndexes = sectionIds
 
 export default defineConfig({
   lang: 'en',
+  appearance: 'dark',
   title: 'ZenByte',
   description: '内在空间，记录学习、实践与修行的个人手记。',
   cleanUrls: true,
   metaChunk: true,
   srcExclude: ['**/README.md', '.local/**', 'private/**', 'templates/**', 'tests/**', 'playwright-report/**', 'test-results/**', ...emptyIndexes],
   sitemap: { hostname: 'https://zenbyte.biz' },
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/img/zenbyte.svg' }]],
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/img/zenbyte.svg' }],
+    // VitePress stored "auto" even for visitors who never picked a theme.
+    // Migrate once before first paint. Later toggles can also save "auto".
+    ['script', {}, `(() => {
+      try {
+        const key = 'vitepress-theme-appearance'
+        if (localStorage.getItem('zenbyte:dark-default')) return
+        if (localStorage.getItem(key) === 'auto') localStorage.removeItem(key)
+        localStorage.setItem('zenbyte:dark-default', '1')
+      } catch {}
+    })()`],
+  ],
   themeConfig: { search: getSearchConfig() },
   markdown: {
     theme: 'vesper',

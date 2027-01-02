@@ -106,12 +106,14 @@ body { background: var(--bg); color: var(--fg); font: 400 16px/1.6 var(--sans); 
   font: 400 clamp(65px,6.7vw,100px)/1.18 "Ma Shan Zheng",var(--song);
   color: #142e27; display: flex; align-items: center; gap: 18px; letter-spacing: .035em;
 }
+.titlefield h1:lang(zh) { gap: .08em; }
 .seal {
   display: inline-block; font: 600 15px/1.15 var(--song); letter-spacing: 0;
   writing-mode: vertical-rl; white-space: nowrap;
   background: #af3725; border: 1px solid #af3725; box-shadow: inset 0 0 0 1px #fff0de99; color: #fff4de;
   padding: 4px 3px 5px; border-radius: 3px 4px 2px 4px; transform: rotate(3deg); margin-top: 6px;
 }
+.seal:lang(zh) { font-family: "Noto Serif SC Variable", serif; }
 .seal:lang(en) { font-weight: 650; font-size: clamp(11px, 1.1vw, 15px); letter-spacing: .045em; padding: .46em .18em .38em; }
 .titlefield p { padding: 12px 0 30px 5px; font: 500 clamp(17px,1.38vw,22px)/1.6 var(--song); color: #263f35; letter-spacing: .16em; }
 .garden:lang(en) { --vp-code-copy-copied-text-content: 'Copied'; }

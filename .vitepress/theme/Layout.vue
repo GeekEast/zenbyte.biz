@@ -11,8 +11,8 @@ import { byURL, provideLibrary } from './library'
 import { ArrowUp, Moon, Sun } from '@lucide/vue'
 
 provideLibrary()
-const { ui, switchLanguage } = provideInterface()
-const { page, frontmatter, isDark, title } = useData()
+const { ui, switchLanguage, isDark } = provideInterface()
+const { page, frontmatter, title } = useData()
 const mode = computed(() => frontmatter.value.layout)
 const current = computed(() => byURL.get('/' + page.value.relativePath.replace(/\.md$/, '')))
 
